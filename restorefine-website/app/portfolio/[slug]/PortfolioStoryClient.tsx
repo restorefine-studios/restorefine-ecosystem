@@ -31,8 +31,8 @@ import type { PortfolioProject } from "@/lib/portfolio-cms";
    (a 32:15 image at 100lvh, plus the parallax overscan, is ~235vh wide). Ask for that width
    or the browser picks a phone-width file and upscales it. */
 const HERO_SIZES = "(max-width: 639px) 240vh, 100vw";
-/* Phones crop to the right of centre, where the subject usually sits (as on the homepage hero). */
-const HERO_IMG_CLASS = "object-cover object-[80%_center] sm:object-center";
+/* Phones fill the screen with the hero centred, the same for every client. */
+const HERO_IMG_CLASS = "object-cover object-center";
 
 function getImageSrc(img: string | StaticImageData): string {
   if (typeof img === "string") return img;
