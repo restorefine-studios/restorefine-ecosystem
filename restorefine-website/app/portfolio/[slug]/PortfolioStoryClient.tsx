@@ -16,7 +16,6 @@ import { FirangiContent } from "@/blocks/portfolio/firangi-content";
 import { GurkhaExpressContent } from "@/blocks/portfolio/gurkhaexpress-content";
 import { HimalayanDineInnContent } from "@/blocks/portfolio/himalayandineinn-content";
 import { IndianByNatureContent } from "@/blocks/portfolio/indianbynature-content";
-import { MannisContent } from "@/blocks/portfolio/mannis-content";
 import { MomoHubContent } from "@/blocks/portfolio/momohub-content";
 import { OurHQContent } from "@/blocks/portfolio/ourhq-content";
 import { PulpContent } from "@/blocks/portfolio/pulp-content";
@@ -27,6 +26,13 @@ import { CmsPortfolioContent, ServicePills } from "@/blocks/portfolio/cms-conten
 import { ParallaxHeroMedia } from "@/blocks/portfolio/case-study-motion";
 import { SectionHeading } from "@/blocks/portfolio/case-heading";
 import type { PortfolioProject } from "@/lib/portfolio-cms";
+
+/* Phones fill the screen height with a wide image, so it renders far wider than the viewport
+   (a 32:15 image at 100lvh, plus the parallax overscan, is ~235vh wide). Ask for that width
+   or the browser picks a phone-width file and upscales it. */
+const HERO_SIZES = "(max-width: 639px) 240vh, 100vw";
+/* Phones crop to the right of centre, where the subject usually sits (as on the homepage hero). */
+const HERO_IMG_CLASS = "object-cover object-[80%_center] sm:object-center";
 
 function getImageSrc(img: string | StaticImageData): string {
   if (typeof img === "string") return img;
@@ -49,7 +55,7 @@ const CUSTOM_CONTENT_IDS = [
   "yewtreeinn", "primewash", "saladclub",
   "quiknest", "masala-moves-by-luna-shree", "big-bites", "everest-inn",
   "firangi", "gurhkaexpress", "himalayandineinn", "indianbynature",
-  "mannis", "momohub", "ourhq", "pulp", "spudkingz", "za-cleaning",
+  "momohub", "ourhq", "pulp", "spudkingz", "za-cleaning",
   "day-today-tiktok-marketing-case-study",
 ];
 
@@ -115,26 +121,30 @@ export function PortfolioStoryClient({
   return (
     <article>
       {/* ─── HERO: the project image on a rounded card, as on the homepage ─── */}
-      <section className="px-2 pt-20 sm:px-3 sm:pt-24">
+      {/* Phones: fills the first screen edge to edge under the nav, like the homepage hero.
+          lvh (not svh) so no strip of the next section shows once the browser bar collapses.
+          From sm up: the rounded card. */}
+      <section className="sm:px-3 sm:pt-24">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className={`relative w-full overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] ${
-            isCleanHero ? "aspect-[32/15] max-h-[1200px] bg-zinc-100" : "aspect-[4/3] max-h-[min(80svh,56rem)] bg-zinc-950 sm:aspect-[16/9]"
+          data-nav-dark
+          className={`relative h-[100lvh] w-full overflow-hidden bg-zinc-950 sm:h-auto sm:rounded-[2rem] ${
+            isCleanHero ? "sm:aspect-[15/8] sm:max-h-[1200px] sm:bg-zinc-100" : "sm:aspect-[16/9] sm:max-h-[min(80svh,56rem)]"
           }`}
         >
           <motion.div variants={slowFade} className="absolute inset-0">
             {isCleanHero ? (
               <ParallaxHeroMedia>
-                <Image src={getImageSrc(heroBg)} alt={project.clientName} fill priority className="object-cover object-center" sizes="100vw" />
+                <Image src={getImageSrc(heroBg)} alt={project.clientName} fill priority className={HERO_IMG_CLASS} sizes={HERO_SIZES} />
               </ParallaxHeroMedia>
             ) : (
-              <Image src={getImageSrc(heroBg)} alt={project.clientName} fill priority className="object-contain object-center" sizes="100vw" />
+              <Image src={getImageSrc(heroBg)} alt={project.clientName} fill priority className={`${HERO_IMG_CLASS} sm:object-contain`} sizes={HERO_SIZES} />
             )}
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="absolute left-4 top-4 z-10 sm:left-6 sm:top-6">
+          <motion.div variants={fadeInUp} className="absolute left-4 top-24 z-10 sm:left-6 sm:top-6">
             <Link
               href="/portfolio"
               className="group inline-flex items-center gap-2 rounded-full bg-white/90 py-2 pl-3 pr-4 text-sm font-medium text-zinc-950 backdrop-blur-sm transition-colors hover:bg-white"
@@ -198,7 +208,6 @@ export function PortfolioStoryClient({
         {project.id === "gurhkaexpress" && <GurkhaExpressContent />}
         {project.id === "himalayandineinn" && <HimalayanDineInnContent />}
         {project.id === "indianbynature" && <IndianByNatureContent />}
-        {project.id === "mannis" && <MannisContent />}
         {project.id === "momohub" && <MomoHubContent />}
         {project.id === "ourhq" && <OurHQContent />}
         {project.id === "pulp" && <PulpContent />}

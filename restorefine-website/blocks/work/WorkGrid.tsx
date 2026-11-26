@@ -38,7 +38,6 @@ export const clients: ClientCard[] = [
   { id: "gurhkaexpress", name: "Gurhka Express", category: "Menus", logo: "/clients/gurhka-express-logo.png", logoType: "png", cardColor: "from-[#1a0505] to-[#3d0f0f]", portfolioId: "gurhkaexpress" },
   { id: "himalayandineinn", name: "Himalayan Dine Inn", category: "Menus", logo: "/clients/himalayan-dine-in-logo-1.png", logoType: "png", cardColor: "bg-[#265ba8]", portfolioId: "himalayandineinn" },
   { id: "indianbynature", name: "Indian By Nature", category: "Menus", logo: "/clients/indian-by-nature-logo.svg", logoType: "svg", cardColor: "bg-[#ffeecb]", portfolioId: "indianbynature" },
-  { id: "mannis", name: "Mannis", category: "Branding", logo: "/clients/mannis-logo-white.svg", logoType: "svg", cardColor: "from-neutral-900 to-stone-800", portfolioId: "mannis" },
   { id: "momohub", name: "Momo Hub", category: "Media", logo: "/clients/momo-hub-logo.svg", logoType: "svg", cardColor: "bg-[#000000]", portfolioId: "momohub" },
   { id: "ourhq", name: "Our HQ", category: "Media", logo: "/clients/our-hq-logo.svg", logoType: "svg", cardColor: "bg-[#ffffff]", portfolioId: "ourhq" },
   { id: "pulp", name: "Pulp", category: "Menus", logo: "/clients/pulp-logo.svg", logoType: "svg", cardColor: "bg-[#f6edff]", portfolioId: "pulp" },

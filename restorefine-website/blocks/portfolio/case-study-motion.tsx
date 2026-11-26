@@ -17,16 +17,16 @@ export function ParallaxHeroMedia({ children }: { children: ReactNode }) {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const rawY = useTransform(scrollYProgress, [0, 1], ["0%", "6%"]);
-  const rawScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.08]);
+  // No zoom: the image stays at the card's size, with only a thin strip of overscan
+  // above it that the downward drift reveals as the hero scrolls away.
+  const rawY = useTransform(scrollYProgress, [0, 1], ["0%", "4%"]);
   const y = useSpring(rawY, { stiffness: 52, damping: 28, mass: 0.7 });
-  const scale = useSpring(rawScale, { stiffness: 52, damping: 28, mass: 0.7 });
 
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden">
       <motion.div
-        className="absolute inset-[-5%] will-change-transform"
-        style={reduce ? undefined : { y, scale }}
+        className="absolute inset-x-0 bottom-0 -top-[4%] will-change-transform"
+        style={reduce ? undefined : { y }}
       >
         {children}
       </motion.div>
