@@ -24,6 +24,9 @@ import { ZaCleaningContent } from "@/blocks/portfolio/za-cleaning-content";
 import { DayTodayContent } from "@/blocks/portfolio/day-today-content";
 import { CmsPortfolioContent, ServicePills } from "@/blocks/portfolio/cms-content";
 import { ParallaxHeroMedia } from "@/blocks/portfolio/case-study-motion";
+import { CaseStudyIntro, isLightColor } from "@/blocks/portfolio/case-study-intro";
+import { clients } from "@/blocks/work/WorkGrid";
+import { CASE_STUDY_FILMS, CaseStudyFilm } from "@/blocks/portfolio/case-study-film";
 import { SectionHeading } from "@/blocks/portfolio/case-heading";
 import type { PortfolioProject } from "@/lib/portfolio-cms";
 
@@ -91,6 +94,15 @@ export function PortfolioStoryClient({
     visible: { opacity: 1, transition: { duration: 1.2, ease: "easeOut" } },
   };
 
+  // The intro needs the client's logo and card colour: from the CMS, or from the portfolio grid's card
+  const gridCard = clients.find((c) => c.portfolioId === project.id);
+  const introLogo = cmsProject ? cmsProject.card_logo : gridCard?.logo;
+  const introColor = cmsProject
+    ? cmsProject.card_bg || "#09090b"
+    : gridCard?.cardColorHex ?? gridCard?.cardColor?.match(/#[0-9a-fA-F]{3,6}/)?.[0] ?? (gridCard?.cardColor === "bg-white" ? "#ffffff" : "#09090b");
+  const hasIntro = !!introLogo;
+  const hasFilm = project.id in CASE_STUDY_FILMS;
+
   const year = project.date ? new Date(project.date).getFullYear() : NaN;
   // Under the title: the case study's headline, or its summary when there is no custom block
   const lead = hasCustomContent ? project.title : project.description;
@@ -120,7 +132,7 @@ export function PortfolioStoryClient({
 
   return (
     <article>
-      {/* ─── HERO: the project image on a rounded card, as on the homepage ─── */}
+      {/* ─── HERO: the R. × client intro, or the project image when there is no logo ─── */}
       {/* Phones: fills the first screen edge to edge under the nav, like the homepage hero.
           lvh (not svh) so no strip of the next section shows once the browser bar collapses.
           From sm up: the rounded card. */}
@@ -129,13 +141,21 @@ export function PortfolioStoryClient({
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          data-nav-dark
+          data-nav-dark={hasIntro && !hasFilm ? (isLightColor(introColor) ? undefined : true) : true}
           className={`relative h-[100lvh] w-full overflow-hidden bg-zinc-950 sm:h-auto sm:rounded-[2rem] ${
-            isCleanHero ? "sm:aspect-[15/8] sm:max-h-[1200px] sm:bg-zinc-100" : "sm:aspect-[16/9] sm:max-h-[min(80svh,56rem)]"
+            hasIntro
+              ? "bg-zinc-100 sm:aspect-[16/9] sm:max-h-[min(80svh,56rem)]"
+              : isCleanHero ? "sm:aspect-[15/8] sm:max-h-[1200px] sm:bg-zinc-100" : "sm:aspect-[16/9] sm:max-h-[min(80svh,56rem)]"
           }`}
         >
-          <motion.div variants={slowFade} className="absolute inset-0">
-            {isCleanHero ? (
+          <motion.div variants={hasIntro ? undefined : slowFade} className="absolute inset-0">
+            {hasIntro ? (
+              hasFilm ? (
+                <CaseStudyFilm id={project.id} />
+              ) : (
+                <CaseStudyIntro clientName={project.clientName} logo={introLogo!} brandColor={introColor} />
+              )
+            ) : isCleanHero ? (
               <ParallaxHeroMedia>
                 <Image src={getImageSrc(heroBg)} alt={project.clientName} fill priority className={HERO_IMG_CLASS} sizes={HERO_SIZES} />
               </ParallaxHeroMedia>
@@ -144,7 +164,8 @@ export function PortfolioStoryClient({
             )}
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="absolute left-4 top-24 z-10 sm:left-6 sm:top-6">
+          {/* Back link: from sm up only; on phones the hero is full screen and the nav menu covers it */}
+          <motion.div variants={fadeInUp} className="absolute left-6 top-6 z-10 hidden sm:block">
             <Link
               href="/portfolio"
               className="group inline-flex items-center gap-2 rounded-full bg-white/90 py-2 pl-3 pr-4 text-sm font-medium text-zinc-950 backdrop-blur-sm transition-colors hover:bg-white"

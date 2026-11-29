@@ -297,7 +297,8 @@ export function NotchNav({ shadow = false }: { shadow?: boolean }) {
     <div className="absolute left-0 right-0 top-0 z-20 px-4 pt-4 sm:px-6 lg:px-8">
       <div
         className={cn(
-          "mx-auto w-full max-w-[1500px] rounded-[1.75rem] border border-white/45 bg-white/36 text-zinc-950 backdrop-blur-2xl",
+          "mx-auto w-full max-w-[1500px] rounded-[1.75rem] border border-white/45 bg-white/36 text-zinc-950 backdrop-blur-2xl transition-colors duration-300",
+          "group-data-[video=true]/nav:border-white/20 group-data-[video=true]/nav:bg-zinc-950/45 group-data-[video=true]/nav:backdrop-blur-none",
           shadow && "shadow-[0_18px_70px_rgba(15,23,42,0.08)]",
         )}
       >
@@ -341,7 +342,7 @@ function useNavVisibility() {
 /* the logo and menu icon can switch to white.                         */
 /* ------------------------------------------------------------------ */
 function useOverDark(ref: React.RefObject<HTMLElement | null>) {
-  const [dark, setDark] = React.useState(false);
+  const [dark, setDark] = React.useState<false | "dark" | "video">(false);
 
   React.useEffect(() => {
     let raf = 0;
@@ -352,7 +353,9 @@ function useOverDark(ref: React.RefObject<HTMLElement | null>) {
       const rect = bar.getBoundingClientRect();
       const y = Math.max(0, rect.top + rect.height / 2);
       const under = document.elementsFromPoint(window.innerWidth / 2, y).find((el) => !bar.contains(el));
-      setDark(!!under?.closest("[data-nav-dark]"));
+      // Over a <video> (marked data-nav-video), Safari can't blur the frame behind the bar and paints it white,
+      // so the bar drops the blur there and takes a dark tint instead
+      setDark(under?.closest("[data-nav-video]") ? "video" : under?.closest("[data-nav-dark]") ? "dark" : false);
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -386,7 +389,8 @@ export function Navbar() {
   return (
     <header
       ref={ref}
-      data-dark={overDark}
+      data-dark={!!overDark}
+      data-video={overDark === "video"}
       className={cn(
         "group/nav fixed top-0 left-0 right-0 z-50 text-sm font-medium transition-transform duration-300 ease-out",
         !visible && "-translate-y-full",

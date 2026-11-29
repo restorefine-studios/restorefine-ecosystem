@@ -11,6 +11,7 @@ import {
   toPortfolioItem,
 } from "@/lib/portfolio-cms";
 import { getTikTokViews } from "@/lib/tiktok-videos";
+import { CASE_STUDY_FILMS } from "@/lib/case-study-films";
 import { PortfolioStoryClient } from "./PortfolioStoryClient";
 import { V2Shell } from "@/blocks/home-v2";
 import { Footer } from "@/components/footer";
@@ -23,6 +24,35 @@ function stripBrandSuffix(title: string) {
   return title.replace(/(?:\s*\|\s*(?:RestoRefine|Restorefine)\s*)+$/i, "").trim();
 }
 
+/* A case-study film's lockup frame stands in for the page image (search and link previews) */
+function filmImage(slug: string) {
+  const film = CASE_STUDY_FILMS[slug];
+  return film ? `${BASE}${film.og}` : null;
+}
+
+/* VideoObject for a case-study film, so Google indexes it with the lockup as its thumbnail */
+function FilmJsonLd({ slug, description }: { slug: string; description: string }) {
+  const film = CASE_STUDY_FILMS[slug];
+  if (!film) return null;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: film.label,
+    description,
+    thumbnailUrl: [`${BASE}${film.og}`, `${BASE}${film.cuts.desktop.end}`],
+    uploadDate: film.uploadDate,
+    duration: `PT${Math.round(film.duration)}S`,
+    contentUrl: `${BASE}${film.cuts.desktop.hevc}`,
+    embedUrl: `${BASE}/portfolio/${slug}`,
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
 function withBrandSuffix(title: string) {
   const cleanTitle = stripBrandSuffix(title);
   return `${cleanTitle} | ${BRAND_TITLE}`;
@@ -32,6 +62,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const canonical = `${BASE}/portfolio/${slug}`;
   const project = portfolioItems.find((item) => item.id === slug);
+  const film = filmImage(slug);
+  const filmOg = film ? [{ url: film, width: 1200, height: 630, alt: CASE_STUDY_FILMS[slug].label }] : null;
 
   if (project) {
     const title = stripBrandSuffix(project.title ?? project.id);
@@ -50,9 +82,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           : `Portfolio case study: ${project.title ?? project.id}`,
         url: canonical,
         images:
-          project.thumbnail && typeof project.thumbnail === "string"
+          filmOg ??
+          (project.thumbnail && typeof project.thumbnail === "string"
             ? [{ url: project.thumbnail }]
-            : [],
+            : []),
       },
       twitter: {
         card: "summary_large_image",
@@ -61,9 +94,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           ? `${project.description}`.slice(0, 160)
           : `Portfolio case study: ${project.title ?? project.id}`,
         images:
-          project.thumbnail && typeof project.thumbnail === "string"
+          filmOg ??
+          (project.thumbnail && typeof project.thumbnail === "string"
             ? [project.thumbnail]
-            : [],
+            : []),
       },
     };
   }
@@ -76,7 +110,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description =
     cms.meta_description ||
     (cms.description ? cms.description.slice(0, 160) : `Portfolio case study: ${cms.client_name}`);
-  const image = cms.hero_image || cms.card_logo;
+  const image = film || cms.hero_image || cms.card_logo;
 
   return {
     title,
@@ -88,13 +122,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url: canonical,
       type: "article",
-      images: image ? [{ url: image }] : [],
+      images: filmOg ?? (image ? [{ url: image }] : []),
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: image ? [image] : [],
+      images: filmOg ?? (image ? [image] : []),
     },
   };
 }
@@ -116,6 +150,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     const idx = portfolioItems.indexOf(project);
     return (
       <>
+        <FilmJsonLd slug={slug} description={project.description ? `${project.description}`.slice(0, 300) : CASE_STUDY_FILMS[slug]?.label ?? ""} />
         <V2Shell>
           <PortfolioStoryClient
             project={project}
@@ -147,6 +182,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <FilmJsonLd slug={slug} description={cms.meta_description || cms.description?.slice(0, 300) || cms.client_name} />
       <V2Shell>
     <PortfolioStoryClient
           project={item}

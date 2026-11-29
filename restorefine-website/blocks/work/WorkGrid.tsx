@@ -41,7 +41,7 @@ export const clients: ClientCard[] = [
   { id: "momohub", name: "Momo Hub", category: "Media", logo: "/clients/momo-hub-logo.svg", logoType: "svg", cardColor: "bg-[#000000]", portfolioId: "momohub" },
   { id: "ourhq", name: "Our HQ", category: "Media", logo: "/clients/our-hq-logo.svg", logoType: "svg", cardColor: "bg-[#ffffff]", portfolioId: "ourhq" },
   { id: "pulp", name: "Pulp", category: "Menus", logo: "/clients/pulp-logo.svg", logoType: "svg", cardColor: "bg-[#f6edff]", portfolioId: "pulp" },
-  { id: "spudkingz", name: "Spud Kingz", category: "Menus", logo: "/clients/spud-kingz-logo.svg", logoType: "svg", cardColor: "bg-[#fff0d6]", portfolioId: "spudkingz" },
+  { id: "spudkingz", name: "Spud Kingz", category: "Menus", logo: "/clients/spud-kingz-card-logo.svg", logoType: "svg", cardColor: "bg-[#248332]", portfolioId: "spudkingz" },
 ];
 
 const categoryColors: Record<string, string> = {

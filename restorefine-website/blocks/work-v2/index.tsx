@@ -82,6 +82,15 @@ function toColumns<T>(items: T[], n: number): T[][] {
   return cols;
 }
 
+/* Moves one card to a fixed slot in reading order (e.g. the first card of the second row) */
+function pinAt(items: ClientCard[], id: string, at: number): ClientCard[] {
+  const card = items.find((c) => c.id === id);
+  if (!card) return items;
+  const rest = items.filter((c) => c !== card);
+  rest.splice(Math.min(at, rest.length), 0, card);
+  return rest;
+}
+
 /* A column drifting against the scroll: even columns rise, odd columns sink */
 function ParallaxColumn({ progress, index, distance, children, className = "" }: { progress: MotionValue<number>; index: number; distance: number; children: React.ReactNode; className?: string }) {
   const dir = index % 2 === 0 ? 1 : -1;
@@ -96,6 +105,8 @@ function ParallaxColumn({ progress, index, distance, children, className = "" }:
 export function WorkV2({ extraClients = [] }: { extraClients?: ClientCard[] }) {
   // CMS-published projects lead, so the newest work is seen first
   const all = extraClients.length ? [...extraClients, ...clients] : clients;
+  // Spud Kingz leads the second row (slot 2 on the 2-column phone grid, slot 4 on the 4-column one)
+  const PINNED = "spudkingz";
   const { ctas } = homeContent;
 
   const reduce = Boolean(useReducedMotion());
@@ -129,14 +140,14 @@ export function WorkV2({ extraClients = [] }: { extraClients?: ClientCard[] }) {
       {/* Every project, same size, in columns drifting against each other */}
       <section ref={gridRef} aria-label="Projects" className="v2-wrap overflow-hidden pb-32 pt-16 lg:pb-40 lg:pt-24">
         <div className="grid grid-cols-2 items-start gap-3 lg:hidden">
-          {toColumns(all, 2).map((col, i) => (
+          {toColumns(pinAt(all, PINNED, 2), 2).map((col, i) => (
             <ParallaxColumn key={i} progress={p} index={i} distance={50} className={i === 1 ? "pt-14" : ""}>
               {col.map(card)}
             </ParallaxColumn>
           ))}
         </div>
         <div className="hidden grid-cols-4 items-start gap-4 lg:grid">
-          {toColumns(all, 4).map((col, i) => (
+          {toColumns(pinAt(all, PINNED, 4), 4).map((col, i) => (
             <ParallaxColumn key={i} progress={p} index={i} distance={110} className={i % 2 === 1 ? "pt-20" : ""}>
               {col.map(card)}
             </ParallaxColumn>
