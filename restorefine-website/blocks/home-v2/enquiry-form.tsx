@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
 import { pushGTMEvent } from "@/lib/gtm";
 import { useSpamGuard } from "@/lib/spam-guard";
+import { openWhatsAppTab, sendToWhatsApp, submitChannel, waLine, type Channel } from "@/lib/whatsapp-handoff";
 import type { PageContent } from "@/lib/homepageData";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -28,14 +30,18 @@ function Field({ name, label, type = "text", required = false, autoComplete }: {
 export function EnquiryForm({ finalCta }: { finalCta: PageContent["finalCta"] }) {
   const { form } = finalCta;
   const [status, setStatus] = useState<Status>("idle");
+  const [channel, setChannel] = useState<Channel>("email");
   const { guardFields, guardPayload, resetGuard } = useSpamGuard();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formEl = event.currentTarget;
+    const via = submitChannel(event);
     const fd = new FormData(formEl);
+    setChannel(via);
     setStatus("sending");
-    const data = { ...Object.fromEntries(fd.entries()), ...(await guardPayload(fd)) };
+    const waWindow = openWhatsAppTab(via);
+    const data = { ...Object.fromEntries(fd.entries()), channel: via, ...(await guardPayload(fd)) };
     try {
       const response = await fetch("/api/send-email", {
         method: "POST",
@@ -44,13 +50,27 @@ export function EnquiryForm({ finalCta }: { finalCta: PageContent["finalCta"] })
       });
       const result = await response.json();
       if (result.success === true) {
+        if (via === "whatsapp") {
+          sendToWhatsApp(waWindow, [
+            "Hi RestoRefine, I've just sent an enquiry from your website:",
+            "",
+            waLine("Name", fd.get("name")),
+            waLine("Email", fd.get("email")),
+            waLine("Phone", fd.get("phone")),
+            waLine("Business", fd.get("company")),
+            "",
+            fd.get("message") as string,
+          ]);
+        }
         setStatus("success");
         formEl.reset();
         pushGTMEvent("contact_form_submitted");
       } else {
+        waWindow?.close();
         setStatus("error");
       }
     } catch {
+      waWindow?.close();
       setStatus("error");
     } finally {
       resetGuard();
@@ -76,15 +96,32 @@ export function EnquiryForm({ finalCta }: { finalCta: PageContent["finalCta"] })
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
         <button
           type="submit"
+          name="channel"
+          value="email"
           disabled={sending}
-          aria-busy={sending}
+          aria-busy={sending && channel === "email"}
           className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-red-600 px-7 text-[0.9375rem] font-medium text-white transition-colors hover:bg-red-500 active:translate-y-px disabled:cursor-wait disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
         >
           {finalCta.submitLabel}
-          {sending ? <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" strokeWidth={2} /> : <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />}
+          {sending && channel === "email" ? <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" strokeWidth={2} /> : <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />}
+        </button>
+        <button
+          type="submit"
+          name="channel"
+          value="whatsapp"
+          disabled={sending}
+          aria-busy={sending && channel === "whatsapp"}
+          className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#25D366] px-7 text-[0.9375rem] font-medium text-white transition-colors hover:bg-[#1ebe5b] active:translate-y-px disabled:cursor-wait disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+        >
+          {sending && channel === "whatsapp" ? (
+            <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" strokeWidth={2} />
+          ) : (
+            <Image src="/whatsapp.svg" alt="" width={18} height={18} className="brightness-0 invert" />
+          )}
+          Send via WhatsApp
         </button>
         <p role="status" aria-live="polite" className={`text-sm font-medium ${status === "error" ? "text-red-700" : "text-zinc-700"}`}>
-          {status === "success" && form.success}
+          {status === "success" && (channel === "whatsapp" ? "Sent. Hit send in WhatsApp to start the chat." : form.success)}
           {status === "error" && form.error}
         </p>
       </div>

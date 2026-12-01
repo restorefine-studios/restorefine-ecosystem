@@ -9,7 +9,12 @@
 export const PHONE_DISPLAY = "+44 141 483 5850";
 export const PHONE_HREF = "tel:+441414835850";
 
-export const WHATSAPP_HREF = `https://wa.me/441414835850?text=${encodeURIComponent("Hi RestoRefine, I'd like to find out more about your services.")}`;
+export const WHATSAPP_NUMBER = "441414835850";
+
+/** wa.me link that opens a chat with RestoRefine, prefilled with `text` */
+export const whatsappLink = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+export const WHATSAPP_HREF = whatsappLink("Hi RestoRefine, I'd like to find out more about your services.");
 
 export const homeContent = {
   meta: {

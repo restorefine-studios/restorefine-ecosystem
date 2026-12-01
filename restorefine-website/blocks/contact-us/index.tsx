@@ -1,18 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowRight, Mail, MapPin, ArrowUpRight, Phone } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { pushGTMEvent } from "@/lib/gtm";
 import { useSpamGuard } from "@/lib/spam-guard";
+import { openWhatsAppTab, sendToWhatsApp, submitChannel, waLine, type Channel } from "@/lib/whatsapp-handoff";
 
 const OFFICE_ADDRESS = "(Unit 54) 24 Fairley Street, Glasgow, G51 2SN, Scotland";
 const MAPS_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(OFFICE_ADDRESS)}&output=embed`;
 const MAPS_DIRECTIONS_HREF = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(OFFICE_ADDRESS)}`;
 
 export function ContactSection() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState<Channel | null>(null);
   const [formStatus, setFormStatus] = useState<{
     type: "success" | "error" | null;
     message: string;
@@ -22,7 +24,9 @@ export function ContactSection() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    setIsSubmitting(true);
+    const via = submitChannel(event);
+    setIsSubmitting(via);
+    const waWindow = openWhatsAppTab(via);
     setFormStatus({ type: null, message: "" });
 
     const formData = new FormData(event.currentTarget);
@@ -32,6 +36,7 @@ export function ContactSection() {
       phone: formData.get("phone"),
       state: formData.get("state"),
       message: formData.get("message"),
+      channel: via,
       ...(await guardPayload(formData)),
     };
 
@@ -43,16 +48,33 @@ export function ContactSection() {
       });
       const result = await response.json();
       if (result.success === true) {
-        setFormStatus({ type: "success", message: "Message sent! We'll be in touch shortly." });
+        if (via === "whatsapp") {
+          sendToWhatsApp(waWindow, [
+            "Hi RestoRefine, I've just sent a message from your website:",
+            "",
+            waLine("Name", formData.get("name")),
+            waLine("Email", formData.get("email")),
+            waLine("Phone", formData.get("phone")),
+            waLine("Industry", formData.get("state")),
+            "",
+            formData.get("message") as string,
+          ]);
+        }
+        setFormStatus({
+          type: "success",
+          message: via === "whatsapp" ? "Message sent! Hit send in WhatsApp to start the chat." : "Message sent! We'll be in touch shortly.",
+        });
         form.reset();
         pushGTMEvent("contact_form_submitted");
       } else {
+        waWindow?.close();
         setFormStatus({ type: "error", message: result.error || "Failed to send. Please try again." });
       }
-    } catch (error) {
+    } catch {
+      waWindow?.close();
       setFormStatus({ type: "error", message: "Failed to send. Please try again." });
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(null);
       resetGuard();
       setTimeout(() => setFormStatus({ type: null, message: "" }), 5000);
     }
@@ -186,14 +208,28 @@ export function ContactSection() {
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="mt-2 h-13 py-3.5 rounded-full bg-red-600 hover:bg-zinc-950 text-white font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
-            >
-              {isSubmitting ? "Sending…" : "Send Message"}
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              <button
+                type="submit"
+                name="channel"
+                value="email"
+                disabled={isSubmitting !== null}
+                className="h-13 py-3.5 rounded-full bg-red-600 hover:bg-zinc-950 text-white font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
+              >
+                {isSubmitting === "email" ? "Sending…" : "Send via Email"}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="submit"
+                name="channel"
+                value="whatsapp"
+                disabled={isSubmitting !== null}
+                className="h-13 py-3.5 rounded-full bg-[#25D366] hover:bg-zinc-950 text-white font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
+              >
+                <Image src="/whatsapp.svg" alt="" width={16} height={16} className="brightness-0 invert" />
+                {isSubmitting === "whatsapp" ? "Opening…" : "Send via WhatsApp"}
+              </button>
+            </div>
           </form>
         </div>
 

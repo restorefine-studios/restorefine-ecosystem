@@ -2,7 +2,7 @@ export type GTMEventMap = {
   enquiry_step_complete:
     | { step: 1; category: string }
     | { step: 2 | 3 | 4 | 5 };
-  enquiry_submitted: { category: string | null };
+  enquiry_submitted: { category: string | null; channel?: "email" | "whatsapp" };
   contact_form_submitted: Record<string, never>;
   whatsapp_click: { location: "header" | "footer" | "page" };
   phone_click: { location: "header" | "footer" | "contact" | "page" };

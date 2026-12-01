@@ -17,6 +17,7 @@ type FormState = {
     phone: string;
     company: string;
     message: string;
+    channel?: "email" | "whatsapp";
   } | null;
 };
 

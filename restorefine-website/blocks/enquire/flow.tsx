@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { pushGTMEvent } from "@/lib/gtm";
+import { openWhatsAppTab, sendToWhatsApp, submitChannel, waLine, type Channel } from "@/lib/whatsapp-handoff";
 import { useSpamGuard } from "@/lib/spam-guard";
 import { useFormState } from "./contact-form-context";
 import {
@@ -176,7 +178,8 @@ const FIELDS = [
 /** The contact details step: same fields, validation, endpoint and events as before */
 export function DetailsForm({ className = "" }: { className?: string }) {
   const { state, dispatch, trackStepComplete } = useFormState();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { answers } = useEnquiryFlow();
+  const [isSubmitting, setIsSubmitting] = useState<Channel | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { toast } = useToast();
   const { guardFields, guardPayload, resetGuard } = useSpamGuard();
@@ -198,12 +201,11 @@ export function DetailsForm({ className = "" }: { className?: string }) {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    const channel = submitChannel(e);
     const fd = new FormData(e.currentTarget);
-    if (!validate(fd)) {
-      setIsSubmitting(false);
-      return;
-    }
+    if (!validate(fd)) return;
+    setIsSubmitting(channel);
+    const waWindow = openWhatsAppTab(channel);
     try {
       const response = await fetch("/api/send-email", {
         method: "POST",
@@ -218,6 +220,7 @@ export function DetailsForm({ className = "" }: { className?: string }) {
           phone: fd.get("phone"),
           company: fd.get("company"),
           message: fd.get("message"),
+          channel,
           ...(await guardPayload(fd)),
         }),
       });
@@ -225,25 +228,38 @@ export function DetailsForm({ className = "" }: { className?: string }) {
         const err = await response.json();
         throw new Error(err.error || `Request failed (${response.status})`);
       }
+      const fields = {
+        name: fd.get("name") as string,
+        email: fd.get("email") as string,
+        phone: fd.get("phone") as string,
+        company: fd.get("company") as string,
+        message: fd.get("message") as string,
+      };
+      if (channel === "whatsapp") {
+        sendToWhatsApp(waWindow, [
+          "Hi RestoRefine, I've just sent an enquiry from your website:",
+          "",
+          ...answers.map((a) => waLine(a.label, a.value)),
+          "",
+          waLine("Name", fields.name),
+          waLine("Email", fields.email),
+          waLine("Phone", fields.phone),
+          waLine("Business", fields.company),
+          "",
+          fields.message,
+        ]);
+      }
       dispatch({ type: "SET_SUBMITTED", payload: true });
-      dispatch({
-        type: "SET_SUBMISSION_DATA",
-        payload: {
-          name: fd.get("name") as string,
-          email: fd.get("email") as string,
-          phone: fd.get("phone") as string,
-          company: fd.get("company") as string,
-          message: fd.get("message") as string,
-        },
-      });
+      dispatch({ type: "SET_SUBMISSION_DATA", payload: { ...fields, channel } });
       dispatch({ type: "SET_STEP", payload: 6 });
       trackStepComplete({ step: 5 });
-      pushGTMEvent("enquiry_submitted", { category: state.mainService });
-      toast({ title: "Success", description: "Your enquiry has been sent!" });
+      pushGTMEvent("enquiry_submitted", { category: state.mainService, channel });
+      toast({ title: "Success", description: channel === "whatsapp" ? "Your enquiry has been sent. Hit send in WhatsApp to start the chat." : "Your enquiry has been sent!" });
     } catch (err) {
+      waWindow?.close();
       setErrors((prev) => ({ ...prev, submit: err instanceof Error ? err.message : "Something went wrong. Please try again." }));
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(null);
       resetGuard();
     }
   };
@@ -297,11 +313,27 @@ export function DetailsForm({ className = "" }: { className?: string }) {
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
         <button
           type="submit"
-          disabled={isSubmitting}
+          name="channel"
+          value="email"
+          disabled={isSubmitting !== null}
           className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-red-600 px-7 text-[0.9375rem] font-medium text-white transition-colors hover:bg-red-500 active:translate-y-px disabled:cursor-wait disabled:opacity-70"
         >
-          {isSubmitting ? "Sending…" : "Send enquiry"}
-          {isSubmitting ? <LoaderCircle className="h-4 w-4 animate-spin" strokeWidth={2} /> : <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />}
+          {isSubmitting === "email" ? "Sending…" : "Send via email"}
+          {isSubmitting === "email" ? <LoaderCircle className="h-4 w-4 animate-spin" strokeWidth={2} /> : <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />}
+        </button>
+        <button
+          type="submit"
+          name="channel"
+          value="whatsapp"
+          disabled={isSubmitting !== null}
+          className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#25D366] px-7 text-[0.9375rem] font-medium text-white transition-colors hover:bg-[#1ebe5b] active:translate-y-px disabled:cursor-wait disabled:opacity-70"
+        >
+          {isSubmitting === "whatsapp" ? (
+            <LoaderCircle className="h-4 w-4 animate-spin" strokeWidth={2} />
+          ) : (
+            <Image src="/whatsapp.svg" alt="" width={18} height={18} className="brightness-0 invert" />
+          )}
+          {isSubmitting === "whatsapp" ? "Opening WhatsApp…" : "Send via WhatsApp"}
         </button>
         <p role="status" aria-live="polite" className={errorClass}>
           {errors.submit}
@@ -323,7 +355,16 @@ export function DoneMessage({ centred = false }: { centred?: boolean }) {
         We&apos;ll be in touch soon, <span className="v2-script text-[1.25em] text-red-600">{firstName}.</span>
       </h2>
       <p className="v2-lead mt-6 text-zinc-600">
-        Your enquiry is with our team. We&apos;ll reply to <span className="font-medium text-zinc-950">{data.email}</span> within 24 hours.
+        {data.channel === "whatsapp" ? (
+          <>
+            Your enquiry is with our team and WhatsApp has opened with your details. Hit send there and we&apos;ll reply in the chat, or to{" "}
+            <span className="font-medium text-zinc-950">{data.email}</span>.
+          </>
+        ) : (
+          <>
+            Your enquiry is with our team. We&apos;ll reply to <span className="font-medium text-zinc-950">{data.email}</span> within 24 hours.
+          </>
+        )}
       </p>
     </div>
   );

@@ -20,6 +20,7 @@ export async function POST(req: Request) {
     }
 
     const { enquiry } = check;
+    const viaWhatsApp = (body as Record<string, unknown>).channel === "whatsapp";
     const mainServiceLabel = getMainServiceLabel(enquiry.mainService);
     const serviceTypeLabel = getServiceTypeLabel(enquiry.mainService, enquiry.serviceType);
     // Escaped copies for the HTML body; the plain-text body uses the raw values
@@ -63,7 +64,8 @@ export async function POST(req: Request) {
             <td style="background:#ffffff;padding:32px 40px 0;">
               <p style="margin:0;font-size:14px;color:#71717a;line-height:1.6;font-family:'Inter',Arial,sans-serif;">
                 You've received a new enquiry from <strong style="color:#09090b;">${data.name}</strong>.
-              </p>
+              </p>${viaWhatsApp ? `
+              <p style="margin:12px 0 0;font-size:13px;color:#15803d;font-weight:600;line-height:1.6;font-family:'Inter',Arial,sans-serif;">They chose WhatsApp: the same enquiry has been opened in a WhatsApp chat to your business number.</p>` : ""}
             </td>
           </tr>
 
@@ -204,9 +206,9 @@ export async function POST(req: Request) {
       from: `RestoRefine Enquiries <${process.env.RESEND_FROM_EMAIL}>`,
       to: process.env.RESEND_TO_EMAIL!,
       replyTo: enquiry.email,
-      subject: `New Enquiry from ${subjectName}${mainServiceLabel ? ` — ${mainServiceLabel}` : ""}`,
+      subject: `New Enquiry from ${subjectName}${mainServiceLabel ? ` — ${mainServiceLabel}` : ""}${viaWhatsApp ? " (also on WhatsApp)" : ""}`,
       html,
-      text,
+      text: viaWhatsApp ? `Sent via WhatsApp too: check WhatsApp for this chat.\n\n${text}` : text,
     });
 
     if (error) {
