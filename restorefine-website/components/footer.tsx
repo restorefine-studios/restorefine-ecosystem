@@ -37,6 +37,10 @@ const locations = [
   { name: "Growth Marketing Agency Newcastle", href: "/growth-marketing-agency-newcastle" },
   { name: "Growth Marketing Agency Liverpool", href: "/growth-marketing-agency-liverpool" },
   { name: "Growth Marketing Agency Birmingham", href: "/growth-marketing-agency-birmingham" },
+  { name: "Growth Marketing Agency Cambridge", href: "/growth-marketing-agency-cambridge" },
+  { name: "Growth Marketing Agency Oxford", href: "/growth-marketing-agency-oxford" },
+  { name: "Growth Marketing Agency Aberdeen", href: "/growth-marketing-agency-aberdeen" },
+  { name: "Growth Marketing Agency Dundee", href: "/growth-marketing-agency-dundee" },
 ];
 
 const legal = [
