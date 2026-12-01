@@ -58,7 +58,6 @@ const trustBadges = [
   { label: "Google Reviews", sub: "5.0 ★★★★★", google: true },
   { label: "Instagram", sub: "Hospitality Experts" },
   { label: "LinkedIn", sub: "Verified Agency" },
-  { label: "Glasgow Chamber", sub: "Member" },
   { label: "UK Registered", sub: "Ltd Company" },
 ];
 
@@ -188,24 +187,27 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-
-            <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mt-10 mb-5">Locations</h3>
-            <ul className="flex flex-col gap-2.5">
-              {locations.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-zinc-400 hover:text-white text-sm transition-colors">
-                    {l.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
+        </div>
+
+        {/* Locations — own full-width row, filled column by column so the list stays short */}
+        <div className="mt-12 border-t border-white/[0.06] pt-10">
+          <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Locations</h3>
+          <ul className="columns-1 sm:columns-2 lg:columns-4 gap-8">
+            {locations.map((l) => (
+              <li key={l.href} className="break-inside-avoid pb-2.5">
+                <Link href={l.href} className="text-zinc-400 hover:text-white text-sm transition-colors">
+                  {l.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
       {/* ── Trust / badge strip ── */}
       <div className="border-t border-white/[0.06] px-6 md:px-10 lg:px-16 py-5">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {trustBadges.map((b) =>
             "google" in b ? (
               <a
