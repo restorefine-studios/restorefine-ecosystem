@@ -4,7 +4,8 @@ import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { createClient, type BlogPost, type ContentBlock } from "@/lib/supabase";
+import { type BlogPost, type ContentBlock } from "@/lib/supabase";
+import { api } from "@/lib/api";
 import { uploadImage as uploadToStorage } from "@/lib/upload";
 import dynamic from "next/dynamic";
 
@@ -127,11 +128,7 @@ export default function PostForm({ initialData, mode }: PostFormProps) {
 
     // Auto-persist to DB immediately so it survives a page refresh
     if (originalSlug && mode === "edit") {
-      const supabase = createClient();
-      await supabase
-        .from("blog_posts")
-        .update({ [field]: publicUrl, updated_at: new Date().toISOString() })
-        .eq("slug", originalSlug);
+      await api.update("blog_posts", originalSlug, { [field]: publicUrl, updated_at: new Date().toISOString() });
       queryClient.invalidateQueries({ queryKey: ["post", originalSlug] });
       queryClient.invalidateQueries({ queryKey: ["posts"] });
       setSavedMsg("Image saved ✓");
@@ -198,7 +195,6 @@ export default function PostForm({ initialData, mode }: PostFormProps) {
 
   const saveMutation = useMutation({
     mutationFn: async (publish?: boolean) => {
-      const supabase = createClient();
       const isPublished = publish !== undefined ? publish : form.published;
       const payload = {
         ...form,
@@ -208,11 +204,9 @@ export default function PostForm({ initialData, mode }: PostFormProps) {
         structured_data: null,
       };
       if (mode === "new") {
-        const { error } = await supabase.from("blog_posts").insert([payload]);
-        if (error) throw new Error(error.message);
+        await api.insert("blog_posts", payload);
       } else {
-        const { error } = await supabase.from("blog_posts").update(payload).eq("slug", originalSlug);
-        if (error) throw new Error(error.message);
+        await api.update("blog_posts", originalSlug, payload);
       }
       return { published: isPublished };
     },
@@ -260,9 +254,7 @@ export default function PostForm({ initialData, mode }: PostFormProps) {
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
-      const supabase = createClient();
-      const { error } = await supabase.from("blog_posts").delete().eq("slug", originalSlug);
-      if (error) throw new Error(error.message);
+      await api.remove("blog_posts", originalSlug);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["posts"] });

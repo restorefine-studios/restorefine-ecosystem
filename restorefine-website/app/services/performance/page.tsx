@@ -3,7 +3,7 @@ export const revalidate = 300;
 
 import type { Metadata } from "next";
 import RPerformance from "@/blocks/service/rperformance";
-import { getCmsCaseStudies } from "@/lib/portfolio-cms";
+import { getCmsCaseStudies } from "@/lib/portfolio-db";
 
 export const metadata: Metadata = {
   title: "Performance Marketing Agency Glasgow | SEO, CRO, PPC & More",

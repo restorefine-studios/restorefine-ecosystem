@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { getBrowserSupabase } from "@/lib/supabase-browser";
 import { StructuredBlogPost } from "@/blocks/blog/structured-post";
 import { CaseStudyPost } from "@/blocks/blog/case-study-post";
 import { SupabasePost } from "@/blocks/blog/supabase-post";
@@ -20,24 +19,18 @@ export default function BlogPreviewPage() {
     let cancelled = false;
 
     async function run() {
-      const supabase = getBrowserSupabase();
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      if (!session) {
+      const res = await fetch(`/api/preview/blog/${encodeURIComponent(slug)}`, { cache: "no-store" });
+      if (cancelled) return;
+      if (res.status === 401) {
         router.replace(`/preview/login?next=/preview/blog/${slug}`);
         return;
       }
-      if (cancelled) return;
-
-      setStatus("loading");
-      const { data } = await supabase.from("blog_posts").select("*").eq("slug", slug).maybeSingle();
-      if (cancelled) return;
-
-      if (!data) {
+      if (!res.ok) {
         setStatus("not-found");
         return;
       }
+      const data = await res.json();
+      if (cancelled) return;
       setPost(data as SupaBlogPost);
       setStatus("ready");
     }

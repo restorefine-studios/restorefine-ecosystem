@@ -1,6 +1,6 @@
 "use client";
 
-import { createClient } from "@/lib/supabase";
+import { api } from "@/lib/api";
 
 /** Every CMS image lives in this bucket, blogs and portfolio alike. */
 export const IMAGE_BUCKET = "blog-images";
@@ -56,7 +56,8 @@ export async function compressImage(file: File, maxPx = 2400, quality = 0.95): P
  * `base` is normally the entry slug so filenames stay readable and predictable.
  */
 export function buildUploadPath(folder: string, base: string, suffix: string, ext = "webp") {
-  const safeBase = base.trim() || `upload-${Date.now()}`;
+  // Letters, numbers, dots and dashes only, so the server accepts the name
+  const safeBase = base.trim().toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^[-.]+/, "") || `upload-${Date.now()}`;
   return `${folder}/${safeBase}${suffix}.${ext}`;
 }
 
@@ -155,7 +156,6 @@ export async function uploadImage({
   maxPx = 2400,
   quality = 0.95,
 }: UploadOptions): Promise<string> {
-  const supabase = createClient();
   const isSvg = file.type === "image/svg+xml";
 
   let payload: Blob;
@@ -169,10 +169,6 @@ export async function uploadImage({
 
   const path = buildUploadPath(folder, base, suffix, isSvg ? "svg" : "webp");
 
-  const { error } = await supabase.storage
-    .from(IMAGE_BUCKET)
-    .upload(path, payload, { upsert: true, contentType: isSvg ? "image/svg+xml" : "image/webp" });
-  if (error) throw new Error(error.message);
-  const { data } = supabase.storage.from(IMAGE_BUCKET).getPublicUrl(path);
-  return data.publicUrl;
+  const { url } = await api.upload(payload, IMAGE_BUCKET, path);
+  return url;
 }

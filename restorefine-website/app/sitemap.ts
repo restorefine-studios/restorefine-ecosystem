@@ -2,9 +2,12 @@ import { MetadataRoute } from "next";
 import { portfolioItems } from "@/lib/portfolio";
 import { blogPosts } from "@/lib/blogContent";
 import { getSupaPosts } from "@/lib/supabase";
-import { getPortfolioProjects } from "@/lib/portfolio-cms";
+import { getPortfolioProjects } from "@/lib/portfolio-db";
 
 const BASE_URL = "https://www.restorefine.co.uk";
+
+// New posts and projects appear within the hour
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

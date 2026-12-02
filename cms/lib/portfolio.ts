@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase";
+import { api } from "@/lib/api";
 
 /** Categories the /portfolio grid filters by. Must match the website's filter list. */
 export const PORTFOLIO_CATEGORIES = ["Branding", "Menus", "Media", "Web & Mobile"] as const;
@@ -323,24 +323,11 @@ export type PortfolioListItem = Pick<
 >;
 
 export async function fetchAllProjects(): Promise<PortfolioListItem[]> {
-  const supabase = createClient();
-  const { data, error } = await supabase
-    .from("portfolio_projects")
-    .select(LIST_COLUMNS)
-    .order("project_date", { ascending: false });
-  if (error) throw new Error(error.message);
-  return (data ?? []) as unknown as PortfolioListItem[];
+  return api.list<PortfolioListItem>("portfolio_projects", LIST_COLUMNS.replace(/\s+/g, ""));
 }
 
 export async function fetchProject(slug: string): Promise<PortfolioProject> {
-  const supabase = createClient();
-  const { data, error } = await supabase
-    .from("portfolio_projects")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-  if (error) throw new Error(error.message);
-  const row = data as PortfolioProject;
+  const row = await api.get<PortfolioProject>("portfolio_projects", slug);
   return {
     ...row,
     services: Array.isArray(row.services) ? row.services : [],
@@ -350,19 +337,9 @@ export async function fetchProject(slug: string): Promise<PortfolioProject> {
 }
 
 export async function countProjects(): Promise<number> {
-  const supabase = createClient();
-  const { count, error } = await supabase
-    .from("portfolio_projects")
-    .select("id", { count: "exact", head: true });
-  if (error) throw new Error(error.message);
-  return count ?? 0;
+  return api.count("portfolio_projects");
 }
 
 export async function countPosts(): Promise<number> {
-  const supabase = createClient();
-  const { count, error } = await supabase
-    .from("blog_posts")
-    .select("id", { count: "exact", head: true });
-  if (error) throw new Error(error.message);
-  return count ?? 0;
+  return api.count("blog_posts");
 }

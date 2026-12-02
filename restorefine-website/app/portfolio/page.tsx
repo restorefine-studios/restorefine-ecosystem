@@ -5,7 +5,7 @@ import type { ClientCard } from "@/blocks/work/WorkGrid";
 import { V2Shell } from "@/blocks/home-v2";
 import { WorkV2 } from "@/blocks/work-v2";
 import { Footer } from "@/components/footer";
-import { getPortfolioProjects } from "@/lib/portfolio-cms";
+import { getPortfolioProjects } from "@/lib/portfolio-db";
 
 /** Perceived brightness, so a pale card gets dark text instead of white. */
 function isLightColor(hex: string): boolean {

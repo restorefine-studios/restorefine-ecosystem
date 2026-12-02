@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Image as ImageIcon, Plus } from "lucide-react";
-import { createClient, type ContentBlock } from "@/lib/supabase";
+import { type ContentBlock } from "@/lib/supabase";
+import { api } from "@/lib/api";
 import { uploadImage as uploadToStorage } from "@/lib/upload";
 import {
   emptyProject,
@@ -211,11 +212,7 @@ export default function PortfolioForm({ initialData, mode }: PortfolioFormProps)
 
     // Persist straight away so the image survives a refresh before saving
     if (originalSlug && mode === "edit") {
-      const supabase = createClient();
-      await supabase
-        .from("portfolio_projects")
-        .update({ [field]: publicUrl, updated_at: new Date().toISOString() })
-        .eq("slug", originalSlug);
+      await api.update("portfolio_projects", originalSlug, { [field]: publicUrl, updated_at: new Date().toISOString() });
       queryClient.invalidateQueries({ queryKey: ["project", originalSlug] });
       queryClient.invalidateQueries({ queryKey: ["projects"] });
       setSavedMsg("Image saved OK");
@@ -307,7 +304,6 @@ export default function PortfolioForm({ initialData, mode }: PortfolioFormProps)
       if (!form.slug.trim()) throw new Error("Slug is required.");
       if (!form.client_name.trim()) throw new Error("Client name is required.");
 
-      const supabase = createClient();
       const isPublished = publish !== undefined ? publish : form.published;
       const { id: _id, created_at: _createdAt, ...rest } = form;
       const payload = {
@@ -316,11 +312,9 @@ export default function PortfolioForm({ initialData, mode }: PortfolioFormProps)
         updated_at: new Date().toISOString(),
       };
       if (mode === "new") {
-        const { error } = await supabase.from("portfolio_projects").insert([payload]);
-        if (error) throw new Error(error.message);
+        await api.insert("portfolio_projects", payload);
       } else {
-        const { error } = await supabase.from("portfolio_projects").update(payload).eq("slug", originalSlug);
-        if (error) throw new Error(error.message);
+        await api.update("portfolio_projects", originalSlug, payload);
       }
       return { published: isPublished };
     },
@@ -360,9 +354,7 @@ export default function PortfolioForm({ initialData, mode }: PortfolioFormProps)
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
-      const supabase = createClient();
-      const { error } = await supabase.from("portfolio_projects").delete().eq("slug", originalSlug);
-      if (error) throw new Error(error.message);
+      await api.remove("portfolio_projects", originalSlug);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });

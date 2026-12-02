@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // A small self-contained server for Docker
+  output: "standalone",
   // Lets the dev server serve its assets to Cloudflare quick tunnels (Next blocks non-localhost origins in dev)
   allowedDevOrigins: ["*.trycloudflare.com"],
   async redirects() {
@@ -17,6 +19,8 @@ const nextConfig = {
     ];
   },
   images: {
+    // Visitors get the smallest format their browser supports
+    formats: ["image/avif", "image/webp"],
     dangerouslyAllowSVG: true,
     remotePatterns: [
       {
@@ -31,11 +35,6 @@ const nextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
         pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "kqonhpbqnaubqbxbqkig.supabase.co",
-        pathname: "/storage/v1/object/public/**",
       },
     ],
   },

@@ -2,7 +2,7 @@
 export const revalidate = 300;
 
 import RLaunch from "@/blocks/service/rlaunch";
-import { getCmsCaseStudies } from "@/lib/portfolio-cms";
+import { getCmsCaseStudies } from "@/lib/portfolio-db";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

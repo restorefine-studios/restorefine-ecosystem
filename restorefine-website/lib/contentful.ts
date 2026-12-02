@@ -1,11 +1,11 @@
 import { createClient } from 'contentful';
 
+// Contentful is no longer used. Without its keys every call returns nothing,
+// so the pages that still ask for it just leave that content out.
 function getClient() {
   const space = process.env.CONTENTFUL_SPACE_ID;
   const accessToken = process.env.CONTENTFUL_ACCESS_TOKEN;
-  if (!space || !accessToken) {
-    throw new Error('Missing Contentful credentials');
-  }
+  if (!space || !accessToken) return null;
   return createClient({ space, accessToken });
 }
 
@@ -23,6 +23,7 @@ export interface ContentfulEntry {
 
 export async function getEntries(contentType?: string, limit?: number): Promise<ContentfulEntry[]> {
   const client = getClient();
+  if (!client) return [];
   const query: any = {};
   if (contentType) {
     query.content_type = contentType;
@@ -37,6 +38,7 @@ export async function getEntries(contentType?: string, limit?: number): Promise<
 export async function getEntry(entryId: string): Promise<ContentfulEntry | null> {
   try {
     const client = getClient();
+    if (!client) return null;
     const entry = await client.getEntry(entryId);
     return entry as ContentfulEntry;
   } catch (error) {
@@ -47,6 +49,7 @@ export async function getEntry(entryId: string): Promise<ContentfulEntry | null>
 
 export async function getEntriesByField(contentType: string, field: string, value: any): Promise<ContentfulEntry[]> {
   const client = getClient();
+  if (!client) return [];
   const query: any = {
     content_type: contentType,
     [`fields.${field}`]: value,

@@ -5,6 +5,9 @@ import type { Metadata } from "next";
 
 const { meta } = homeContent;
 
+// The latest posts come from the database, so refresh every 5 minutes
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: { absolute: meta.title },
   description: meta.description,

@@ -19,7 +19,7 @@ export default function PortfolioListPage() {
         detail={(error as Error)?.message}
         hint={
           <>
-            If this is the first run, apply <code className="font-mono">supabase/migrations/portfolio_projects.sql</code> in the
+            If this is the first run, apply <code className="font-mono">supabase/migrations/portfolio_projects.sql</code> (or restore the database backup) in the
             Supabase SQL editor.
           </>
         }

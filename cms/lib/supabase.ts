@@ -1,31 +1,11 @@
-import { createBrowserClient } from "@supabase/ssr";
-
-export function createClient() {
-  return createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
-}
+import { api } from "@/lib/api";
 
 export async function fetchAllPosts(): Promise<BlogPost[]> {
-  const supabase = createClient();
-  const { data, error } = await supabase
-    .from("blog_posts")
-    .select("id, slug, title, date, published, created_at, thumbnail, thumbnail_alt, excerpt")
-    .order("created_at", { ascending: false });
-  if (error) throw new Error(error.message);
-  return (data ?? []) as BlogPost[];
+  return api.list<BlogPost>("blog_posts", "id,slug,title,date,published,created_at,thumbnail,thumbnail_alt,excerpt");
 }
 
 export async function fetchPost(slug: string): Promise<BlogPost> {
-  const supabase = createClient();
-  const { data, error } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-  if (error) throw new Error(error.message);
-  return data as BlogPost;
+  return api.get<BlogPost>("blog_posts", slug);
 }
 
 export interface FeatureItem {

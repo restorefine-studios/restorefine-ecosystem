@@ -3,13 +3,8 @@ export const revalidate = 0;
 
 import { notFound } from "next/navigation";
 import { portfolioItems } from "@/lib/portfolio";
-import {
-  getPortfolioProject,
-  getPortfolioProjects,
-  getPortfolioSlugs,
-  parseTikTokUrl,
-  toPortfolioItem,
-} from "@/lib/portfolio-cms";
+import { parseTikTokUrl, toPortfolioItem } from "@/lib/portfolio-cms";
+import { getPortfolioProject, getPortfolioProjects, getPortfolioSlugs } from "@/lib/portfolio-db";
 import { getTikTokViews } from "@/lib/tiktok-videos";
 import { CASE_STUDY_FILMS } from "@/lib/case-study-films";
 import { PortfolioStoryClient } from "./PortfolioStoryClient";

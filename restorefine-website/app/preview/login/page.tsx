@@ -2,7 +2,6 @@
 
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { getBrowserSupabase } from "@/lib/supabase-browser";
 
 function LoginForm() {
   const router = useRouter();
@@ -20,10 +19,14 @@ function LoginForm() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const supabase = getBrowserSupabase();
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) {
-      setError(error.message);
+    const res = await fetch("/api/preview/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.error ?? "Could not sign in.");
       setLoading(false);
       return;
     }

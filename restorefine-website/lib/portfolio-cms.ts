@@ -1,4 +1,3 @@
-import { createClient } from "@supabase/supabase-js";
 import type { PortfolioItem } from "@/lib/portfolio";
 
 // Mirrors cms/lib/portfolio.ts. The CMS and the website are separate apps, so
@@ -188,10 +187,6 @@ export interface PortfolioProject {
   updated_at: string;
 }
 
-function getSupabase() {
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-}
-
 const EMPTY_SECTIONS: ProjectSections = {
   overview: { enabled: false, body: "" },
   liveWebsite: { enabled: false, url: "", domain: "", linkLabel: "" },
@@ -251,62 +246,6 @@ export function hydrate(row: PortfolioProject): PortfolioProject {
     sections: normaliseSections(row.sections),
     section_order: normaliseSectionOrder(row.section_order, normaliseSections(row.sections).imageBlocks),
   };
-}
-
-/** Published projects, newest first. Returns [] rather than throwing if Supabase is unreachable. */
-export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
-  try {
-    const supabase = getSupabase();
-    const { data, error } = await supabase
-      .from("portfolio_projects")
-      .select("*")
-      .eq("published", true)
-      .order("project_date", { ascending: false });
-    if (error) return [];
-    return ((data ?? []) as PortfolioProject[]).map(hydrate);
-  } catch {
-    return [];
-  }
-}
-
-export async function getPortfolioProject(slug: string): Promise<PortfolioProject | null> {
-  try {
-    const supabase = getSupabase();
-    const { data, error } = await supabase
-      .from("portfolio_projects")
-      .select("*")
-      .eq("slug", slug)
-      .eq("published", true)
-      .maybeSingle();
-    if (error || !data) return null;
-    return hydrate(data as PortfolioProject);
-  } catch {
-    return null;
-  }
-}
-
-export async function getPortfolioSlugs(): Promise<string[]> {
-  try {
-    const supabase = getSupabase();
-    const { data, error } = await supabase
-      .from("portfolio_projects")
-      .select("slug")
-      .eq("published", true);
-    if (error) return [];
-    return (data ?? []).map((r: { slug: string }) => r.slug);
-  } catch {
-    return [];
-  }
-}
-
-/**
- * Published CMS projects as portfolio items, for the service-page case-study
- * strips. Returns [] when Supabase is unreachable, so a service page never
- * fails to render over a missing case study.
- */
-export async function getCmsCaseStudies(): Promise<PortfolioItem[]> {
-  const projects = await getPortfolioProjects();
-  return projects.map(toPortfolioItem);
 }
 
 /** Adapt a CMS project to the shape the existing portfolio components consume. */

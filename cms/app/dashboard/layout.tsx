@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { ChevronLeft, Plus } from "lucide-react";
-import { createClient } from "@/lib/supabase";
+import { api } from "@/lib/api";
 
 const SECTIONS = [
   { key: "blogs", label: "Blogs", base: "/dashboard/blogs", newLabel: "New post" },
@@ -15,8 +15,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
 
   async function handleSignOut() {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    await api.logout().catch(() => {});
     router.push("/login");
     router.refresh();
   }

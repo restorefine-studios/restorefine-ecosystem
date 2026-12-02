@@ -3,7 +3,7 @@ export const revalidate = 300;
 
 import type { Metadata } from "next";
 import RBrand from "@/blocks/service/rbrand";
-import { getCmsCaseStudies } from "@/lib/portfolio-cms";
+import { getCmsCaseStudies } from "@/lib/portfolio-db";
 
 export const metadata: Metadata = {
   title: "Branding Agency Glasgow | Build Your Brand with RestoRefine",

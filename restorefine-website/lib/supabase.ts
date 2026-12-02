@@ -1,4 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
+// Blog posts from the site database. Server only: client components may
+// import the types, never the functions.
+import { db } from "@/lib/server/db";
 
 export interface FeatureItem {
   icon?: string;
@@ -43,28 +45,37 @@ export interface SupaBlogPost {
   created_at: string;
 }
 
-function getSupabase() {
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-}
-
 export async function getSupaPosts(): Promise<SupaBlogPost[]> {
-  const supabase = getSupabase();
-  const { data, error } = await supabase.from("blog_posts").select("*").eq("published", true).order("date", { ascending: false });
-
-  if (error || !data) return [];
-  return data as SupaBlogPost[];
+  try {
+    const { rows } = await db.query<SupaBlogPost>("SELECT * FROM blog_posts WHERE published ORDER BY date DESC");
+    return rows;
+  } catch (e) {
+    console.error("[blog] could not load posts", (e as Error).message);
+    return [];
+  }
 }
 
 export async function getSupaPost(slug: string): Promise<SupaBlogPost | null> {
-  const supabase = getSupabase();
-  const { data, error } = await supabase.from("blog_posts").select("*").eq("slug", slug).eq("published", true).single();
-
-  if (error || !data) return null;
-  return data as SupaBlogPost;
+  try {
+    const { rows } = await db.query<SupaBlogPost>("SELECT * FROM blog_posts WHERE slug = $1 AND published", [slug]);
+    return rows[0] ?? null;
+  } catch (e) {
+    console.error("[blog] could not load a post", (e as Error).message);
+    return null;
+  }
 }
 
 export async function getAllSupaSlugs(): Promise<string[]> {
-  const supabase = getSupabase();
-  const { data } = await supabase.from("blog_posts").select("slug").eq("published", true);
-  return (data ?? []).map((r: { slug: string }) => r.slug);
+  try {
+    const { rows } = await db.query<{ slug: string }>("SELECT slug FROM blog_posts WHERE published");
+    return rows.map((r) => r.slug);
+  } catch {
+    return [];
+  }
+}
+
+/** Any post, published or not, for signed-in previews. */
+export async function getAnyPost(slug: string): Promise<SupaBlogPost | null> {
+  const { rows } = await db.query<SupaBlogPost>("SELECT * FROM blog_posts WHERE slug = $1", [slug]);
+  return rows[0] ?? null;
 }
