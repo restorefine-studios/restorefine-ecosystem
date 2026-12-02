@@ -24,9 +24,6 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     remotePatterns: [
       {
-        hostname: "images.ctfassets.net",
-      },
-      {
         protocol: "https",
         hostname: "logo.clearbit.com",
         pathname: "/**",

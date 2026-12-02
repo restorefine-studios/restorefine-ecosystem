@@ -101,7 +101,7 @@ async function getFounders(): Promise<{ headline: string; subtext: string; found
         .split(/\n\n/)
         .map((p) => p.replace(/\s*[\u2013\u2014]\s*/g, ", ").trim())
         .filter(Boolean),
-      image: img ? "https:" + (img as any).fields.file.url : "/placeholder.svg",
+      image: img ? (img as any).fields.file.url : "/placeholder.svg",
     });
   }
   return {

@@ -38,7 +38,7 @@ export async function getClientReviews() {
       position: restaurantName,
       review: clientReview,
       image: "/reviewuser.svg",
-      companyLogo: revEntry?.fields?.clientLogo ? "https:" + revEntry.fields.clientLogo.fields.file.url : "/reviewuser.svg",
+      companyLogo: revEntry?.fields?.clientLogo ? revEntry.fields.clientLogo.fields.file.url : "/reviewuser.svg",
     };
   });
 

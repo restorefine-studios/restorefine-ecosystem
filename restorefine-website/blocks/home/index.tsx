@@ -50,7 +50,7 @@ async function Resto() {
       name,
       role,
       about: about.replace(/\n\n/g, "<br><br>"),
-      image: img ? "https:" + (img as any).fields.file.url : "/placeholder.svg",
+      image: img ? (img as any).fields.file.url : "/placeholder.svg",
     });
   }
 

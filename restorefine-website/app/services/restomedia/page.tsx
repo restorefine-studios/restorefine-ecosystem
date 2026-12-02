@@ -28,14 +28,14 @@ async function fetchMediaData() {
 
   const heroHeadline = entry.fields?.heroHeadline || 'Media Solutions';
   const heroSubtext = entry.fields?.heroSubtext || 'Visual storytelling.';
-  const heroImage = entry.fields?.heroImage ? entry.fields.heroImage.map((img: any) => 'https:' + img.fields.file.url) : [];
+  const heroImage = entry.fields?.heroImage ? entry.fields.heroImage.map((img: any) => img.fields.file.url) : [];
 
   const mainServiceTitle = entry.fields?.mainServiceTitle || 'Define Your Media Identity';
   const mainServiceSubtext = entry.fields?.mainServiceSubtext || 'Shaping media through creative strategy.';
   const features = [];
   for (let i = 1; i <= 4; i++) {
     const service = entry.fields?.[`mainService${i}`];
-    const image = entry.fields?.[`mainService${i}Image`] ? 'https:' + entry.fields[`mainService${i}Image`].fields.file.url : '/placeholder.svg';
+    const image = entry.fields?.[`mainService${i}Image`] ? entry.fields[`mainService${i}Image`].fields.file.url : '/placeholder.svg';
     if (service) {
       features.push({
         title: service.title,
@@ -47,25 +47,25 @@ async function fetchMediaData() {
 
   const mainGoalHeadline = entry.fields?.mainGoalHeadline || 'And These Inspiring Benefits Await You';
   const mainGoalSubtext = entry.fields?.mainGoalSubtext || 'To turn your ideas into impactful solutions';
-  const mainGoalSideImage = entry.fields?.mainGoalSideImage ? entry.fields.mainGoalSideImage.map((img: any) => 'https:' + img.fields.file.url) : [];
+  const mainGoalSideImage = entry.fields?.mainGoalSideImage ? entry.fields.mainGoalSideImage.map((img: any) => img.fields.file.url) : [];
 
   const mainBenefitHeadline = entry.fields?.mainBenefitHeadline || 'And We Make It Easier For You';
   const mainBenefitSubtext = entry.fields?.mainBenefitSubtext || 'Simplifying the complex, so you can focus on what matters.';
   const benefitBlock1 = entry.fields?.benefitBlock1 ? documentToReactComponents(entry.fields.benefitBlock1, {
     renderNode: {
       [BLOCKS.EMBEDDED_ASSET]: (node) => (
-        <Image src={'https:' + node.data.target.fields.file.url} alt={node.data.target.fields.title || ''} />
+        <Image src={node.data.target.fields.file.url} alt={node.data.target.fields.title || ''} />
       ),
     },
   }) : <p>Make Your Request</p>;
   const benefitBlock2 = entry.fields?.benefitBlock2 || { typewriterPhrases: [] };
   const benefitServiceTypes = entry.fields?.benefitServiceTypes || { services: [] };
 
-  const benefitLowerBlocks = entry.fields?.benefitLowerBlocks ? entry.fields.benefitLowerBlocks.map((img: any) => 'https:' + img.fields.file.url) : [];
+  const benefitLowerBlocks = entry.fields?.benefitLowerBlocks ? entry.fields.benefitLowerBlocks.map((img: any) => img.fields.file.url) : [];
   const benefitLowerBlocksText = entry.fields?.benefitLowerBlocksText || { block1: [], block2: [], block3: [] };
 
-  const mainGoalImage = entry.fields?.mainGoalImage ? 'https:' + entry.fields.mainGoalImage.fields.file.url : '/placeholder.svg';
-  const overflowImage = entry.fields?.overflowImage ? 'https:' + entry.fields.overflowImage.fields.file.url : '/restomediasignature.svg';
+  const mainGoalImage = entry.fields?.mainGoalImage ? entry.fields.mainGoalImage.fields.file.url : '/placeholder.svg';
+  const overflowImage = entry.fields?.overflowImage ? entry.fields.overflowImage.fields.file.url : '/restomediasignature.svg';
 
   return {
     hero: { titletop: 'Visual Storytelling', titlebottom: 'That Captivates', description: heroSubtext, image: heroImage[0] },

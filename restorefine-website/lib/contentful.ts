@@ -1,13 +1,7 @@
-import { createClient } from 'contentful';
-
-// Contentful is no longer used. Without its keys every call returns nothing,
-// so the pages that still ask for it just leave that content out.
-function getClient() {
-  const space = process.env.CONTENTFUL_SPACE_ID;
-  const accessToken = process.env.CONTENTFUL_ACCESS_TOKEN;
-  if (!space || !accessToken) return null;
-  return createClient({ space, accessToken });
-}
+// The content that used to come from Contentful, saved once into the site
+// (data/contentful.json, images in public/content). Nothing here calls
+// Contentful any more; edit the JSON to change this content.
+import snapshot from "@/data/contentful.json";
 
 export interface ContentfulEntry {
   sys: {
@@ -18,52 +12,22 @@ export interface ContentfulEntry {
       };
     };
   };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   fields: Record<string, any>;
 }
 
+const entries = snapshot as unknown as ContentfulEntry[];
+
 export async function getEntries(contentType?: string, limit?: number): Promise<ContentfulEntry[]> {
-  const client = getClient();
-  if (!client) return [];
-  const query: any = {};
-  if (contentType) {
-    query.content_type = contentType;
-  }
-  if (limit) {
-    query.limit = limit;
-  }
-  const entries = await client.getEntries(query);
-  return entries.items as ContentfulEntry[];
+  const list = contentType ? entries.filter((e) => e.sys.contentType.sys.id === contentType) : entries;
+  return limit ? list.slice(0, limit) : list;
 }
 
 export async function getEntry(entryId: string): Promise<ContentfulEntry | null> {
-  try {
-    const client = getClient();
-    if (!client) return null;
-    const entry = await client.getEntry(entryId);
-    return entry as ContentfulEntry;
-  } catch (error) {
-    console.error('Error fetching entry:', error);
-    return null;
-  }
+  return entries.find((e) => e.sys.id === entryId) ?? null;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function getEntriesByField(contentType: string, field: string, value: any): Promise<ContentfulEntry[]> {
-  const client = getClient();
-  if (!client) return [];
-  const query: any = {
-    content_type: contentType,
-    [`fields.${field}`]: value,
-  };
-  const entries = await client.getEntries(query);
-  return entries.items as ContentfulEntry[];
+  return entries.filter((e) => e.sys.contentType.sys.id === contentType && e.fields?.[field] === value);
 }
-
-// For ISR, in your page components, use getStaticProps with revalidate: 60
-// Example:
-// export async function getStaticProps() {
-//   const entries = await getEntries('yourContentType');
-//   return {
-//     props: { entries },
-//     revalidate: 60,
-//   };
-// }

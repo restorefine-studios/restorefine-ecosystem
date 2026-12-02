@@ -1,0 +1,2019 @@
+[
+ {
+  "sys": {
+   "id": "4vS3xsxhN1eATw3l21K6ek",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "home"
+    }
+   }
+  },
+  "fields": {
+   "heroHeadline": "Your Partner in Hospitality Success, Beyond Digitals",
+   "heroSubtext": "Running a restaurant, caf\u00e9, or takeaway is tough. We make it easier.         From websites that drive bookings to menus, signage, and merch, we\u2019ve         got you covered. Let\u2019s elevate your business together.",
+   "clientLogo": [
+    {
+     "sys": {
+      "id": "3sdksT8OyPu3fFBOtzFOok",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "favoritespot",
+      "description": "",
+      "file": {
+       "url": "/content/3sdksT8OyPu3fFBOtzFOok.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 68143,
+        "image": {
+         "width": 51,
+         "height": 59
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "6qekxKgIOmrVmeIfiZFQPA",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "freshvibe",
+      "description": "",
+      "file": {
+       "url": "/content/6qekxKgIOmrVmeIfiZFQPA.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 93975,
+        "image": {
+         "width": 164,
+         "height": 71
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "PqXbRKbUjGMiRfnXg3EYp",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "masala",
+      "description": "",
+      "file": {
+       "url": "/content/PqXbRKbUjGMiRfnXg3EYp.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 45774,
+        "image": {
+         "width": 122,
+         "height": 70
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "7ktIxxFgiMw0mvv1lrmV3f",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "quiknest",
+      "description": "",
+      "file": {
+       "url": "/content/7ktIxxFgiMw0mvv1lrmV3f.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 14563,
+        "image": {
+         "width": 204,
+         "height": 61
+        }
+       }
+      }
+     }
+    }
+   ],
+   "serviceTypeHeadline": "Growth is never accidental. It is the result of intent.",
+   "serviceTypeSubtext": "Your all-in-one digital partner, dedicated to the vibrant world of hospitality.",
+   "serviceTypeImages": [
+    {
+     "sys": {
+      "id": "4GKN47IMberWK3uZXVmKn3",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "resto-nfc-des",
+      "description": "",
+      "file": {
+       "url": "/content/4GKN47IMberWK3uZXVmKn3.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 8216577,
+        "image": {
+         "width": 933,
+         "height": 710
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "5ZJAPjXiFJawhLadSTy0CO",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "Macbook Air Mockup mod",
+      "description": "",
+      "file": {
+       "url": "/content/5ZJAPjXiFJawhLadSTy0CO.webp",
+       "contentType": "image/png",
+       "details": {
+        "size": 2727670,
+        "image": {
+         "width": 2362,
+         "height": 1733
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "4P1KjGnE51DIirdAOHXgVx",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "himalayan-menu",
+      "description": "",
+      "file": {
+       "url": "/content/4P1KjGnE51DIirdAOHXgVx.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 2301171,
+        "image": {
+         "width": 619,
+         "height": 701
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "4odMjMCO969bITdDQbCfH6",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "resto-customtshirt",
+      "description": "",
+      "file": {
+       "url": "/content/4odMjMCO969bITdDQbCfH6.webp",
+       "contentType": "image/png",
+       "details": {
+        "size": 16185321,
+        "image": {
+         "width": 3047,
+         "height": 3860
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "7rPI9rPgrwqzmef50exmYV",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "Essential-Stationery-Mockup",
+      "description": "",
+      "file": {
+       "url": "/content/7rPI9rPgrwqzmef50exmYV.webp",
+       "contentType": "image/png",
+       "details": {
+        "size": 12350060,
+        "image": {
+         "width": 3635,
+         "height": 3117
+        }
+       }
+      }
+     }
+    }
+   ],
+   "servicePotentialHeadline": "Harness Our Full Creative Potential",
+   "servicePotentialSubtext": "Harness our full creative power to transform your vision into reality. We craft impactful solutions that elevate your brand and leave a lasting impression.",
+   "servicePotentialImages": [
+    {
+     "sys": {
+      "id": "2hK8GBTBysWyNIaLyqfXoQ",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "serviceapps",
+      "description": "",
+      "file": {
+       "url": "/content/2hK8GBTBysWyNIaLyqfXoQ.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 221157,
+        "image": {
+         "width": 397,
+         "height": 684
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "45uP0lPPs4yVUWF8YHChYg",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "restotray",
+      "description": "",
+      "file": {
+       "url": "/content/45uP0lPPs4yVUWF8YHChYg.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 187996,
+        "image": {
+         "width": 405,
+         "height": 501
+        }
+       }
+      }
+     }
+    }
+   ],
+   "clientReviewsHeadline": "Our Clients",
+   "clientReviewsSubtext": "Hear firsthand how our solutions have boosted online success for users like you."
+  }
+ },
+ {
+  "sys": {
+   "id": "2sn0IjTvv7GmiWqgDpyOCm",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "company"
+    }
+   }
+  },
+  "fields": {
+   "heroHeadline": "Refining Your Vision, Amplifying Your Impact",
+   "heroHeadlineImage": {
+    "sys": {
+     "id": "6xwDI9n2ixxVbhFetIWHFI",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "aboutherographic",
+     "description": "",
+     "file": {
+      "url": "/content/6xwDI9n2ixxVbhFetIWHFI.svg",
+      "contentType": "image/svg+xml",
+      "details": {
+       "size": 1616647,
+       "image": {
+        "width": 545,
+        "height": 428
+       }
+      }
+     }
+    }
+   },
+   "aboutHeadline": "About Us",
+   "aboutParagraph": {
+    "data": {},
+    "content": [
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "At RestoRefine Studios, we set out with a clear goal: to become Scotland's top all-in-one agency, headquartered in Glasgow and serving businesses across the nation. Our vision stems from a deep understanding of the challenges faced by businesses and hospitality sectors in finding a reliable one-stop solution for all their needs.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "From web design and custom apparel to promotional materials and much more, we are here to simplify the process and deliver exceptional results. We built this agency on the values of clear communication, affordability, and a deep commitment to understanding and meeting our clients' unique needs.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "At RestoRefine Studios, our clients are at the heart of everything we do. Your success is our success, and we are dedicated to going above and beyond to provide outstanding service and impactful solutions for your business.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     }
+    ],
+    "nodeType": "document"
+   },
+   "aboutImage": {
+    "sys": {
+     "id": "3PsYhg48FmMg01rFOBe2ON",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "companyhuddle",
+     "description": "",
+     "file": {
+      "url": "/content/3PsYhg48FmMg01rFOBe2ON.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 1445282,
+       "image": {
+        "width": 6000,
+        "height": 4000
+       }
+      }
+     }
+    }
+   },
+   "strategyHeadline": "Our Strategy For Work",
+   "strategySubtext": "Our service is simple as RESTO",
+   "strategy1": {
+    "title": "Reach Out",
+    "description": "We start by listening to you to understand your goals and what you're aiming to achieve. This ensures we are aligned from the very begining, no matter what your project might be."
+   },
+   "strategy2": {
+    "title": "Evaluate",
+    "description": "Next we access your current situation or initial ideas. We identify what you need to succeed, whether its starting something new or improving something existing."
+   },
+   "strategy3": {
+    "title": "Strategize",
+    "description": "With a clear understading of your needs, we craft a tailored plan designed specifically to address your unique challenges. This strategy sets the path for effective action."
+   },
+   "strategy4": {
+    "title": "Transform",
+    "description": "We put our plan into action, focusing on making the necessary changes to achieve your goals. This phase is all about bringing your vision to life with precision and care."
+   },
+   "strategy5": {
+    "title": "Optimize",
+    "description": "After implementation we don't just walk away, we continue to refine and adjust our approach based on feedback and results, ensuring that you receive ongoing benefits and support."
+   },
+   "founderHeadline": "The Founders",
+   "founderSubtext": {
+    "data": {},
+    "content": [
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Meet the creative minds behind RestoRefine Studios.\nClick on image to view profile",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     }
+    ],
+    "nodeType": "document"
+   },
+   "founder1Image": {
+    "sys": {
+     "id": "5wfH36n3iHi7cuCwK8uXau",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "staffpotrait rohit ii",
+     "description": "",
+     "file": {
+      "url": "/content/5wfH36n3iHi7cuCwK8uXau.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 207691,
+       "image": {
+        "width": 1066,
+        "height": 1600
+       }
+      }
+     }
+    }
+   },
+   "founder1": {
+    "name": "Rohit Acharya",
+    "role": "Head Of Sales",
+    "about": "Hi, I'm Rohit Acharya, foodie by passion and tech geek by profession. I don't just love trying new food spots; I critique them like a seasoned inspector (thank my 6+ years in hospitality for that). From uniforms to menus, websites to social media, I can't help but spot what's working and what's not.\n\nAs cofounder of RestoRefine Studios, I manage operations, project management, sales, client relationships, and lead the tech team. It's all part of the dynamic life of a startup.\n\nOn the academic side, I hold a Bachelor's in Engineering and a Master's in Business Management from the University of Strathclyde, Glasgow. With experience in hospitality, sales, leadership, and advisory roles, I'm passionate about helping businesses grow and thrive.\n\nCurious or just hungry for a good chat? Feel free to reach out!"
+   },
+   "founder2Image": {
+    "sys": {
+     "id": "1UHeh5slOVuvWritEdwQZt",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "staffportrait hapreet",
+     "description": "",
+     "file": {
+      "url": "/content/1UHeh5slOVuvWritEdwQZt.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 4062627,
+       "image": {
+        "width": 2160,
+        "height": 2160
+       }
+      }
+     }
+    }
+   },
+   "founder2": {
+    "name": "Harpreet Singh",
+    "role": "Creative Director",
+    "about": "Hi, I'm Harpreet Singh, a Computer Science graduate who swapped lines of code for the pursuit of a bigger dream\u2014building something extraordinary that truly makes an impact. For me, being an entrepreneur isn't just about running a business, it's about embracing a purpose and creating things that make people stop, think, and say, 'Wow.'\n\nWith over seven years of photography experience, I've learned to see the world through a unique lens. It's not just about capturing moments but telling stories and offering fresh perspectives. These skills shape how I approach every project and vision I work on, combining creativity with precision to deliver something meaningful.\n\nI believe in chasing bold ideas, taking risks, and turning passion into results that make a difference. For me, it's all about creating work that inspires and brings value, one step at a time."
+   }
+  }
+ },
+ {
+  "sys": {
+   "id": "1GbQtiZFH0JMacfoA0lykv",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "blogPost"
+    }
+   }
+  },
+  "fields": {
+   "title": "Our Story Behind 100K Prints",
+   "authorName": "Wally Nomad",
+   "authorImage": {
+    "sys": {
+     "id": "7cWJM2f20Su3Jh7nXDx8U4",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "blogauthorholder",
+     "description": "",
+     "file": {
+      "url": "/content/7cWJM2f20Su3Jh7nXDx8U4.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 849992,
+       "image": {
+        "width": 3024,
+        "height": 4032
+       }
+      }
+     }
+    }
+   },
+   "blogDate": "2025-05-18T10:30+00:00",
+   "blogThumbnail": {
+    "sys": {
+     "id": "6dhDDeyBtZhY2OROwjMUtX",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "blogmesh",
+     "description": "",
+     "file": {
+      "url": "/content/6dhDDeyBtZhY2OROwjMUtX.svg",
+      "contentType": "image/svg+xml",
+      "details": {
+       "size": 22587,
+       "image": {
+        "width": 352,
+        "height": 230
+       }
+      }
+     }
+    }
+   },
+   "blogContent": {
+    "data": {},
+    "content": [
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Like the quiet before a thunderclap \u2014 this is where sparks fly for bold brands, standout stories, and digital experiences worth remembering. From kitchens to code, it's all on the table.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "It all started in a cramped studio apartment with a single desk, a borrowed laptop, and a relentless belief that creativity could be currency. 100K prints wasn\u2019t born out of a business plan\u2014it was born out of frustration. The kind of frustration that brews when you realize the traditional route isn\u2019t built for everyone. And like many others, we knew we had to build something different, something of our own.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "I remember the first time a stranger ordered a print. It wasn\u2019t just a transaction; it was proof. Proof that someone out there saw value in what we were trying to say visually. That order came through at 2:13 AM, and I didn\u2019t sleep the rest of the night\u2014not because I was excited, but because I was scared. What if we couldn't deliver? What if this was a one-time fluke?",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "Fueling Purpose with Vision",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Simon Sinek says, 'People don\u2019t buy what you do; they buy why you do it.' Our 'why' was clear\u2014to create visuals that help brands speak before they ever say a word. Every print we designed, every mockup we rendered, became a message in motion. We weren\u2019t just selling prints; we were selling the potential of a first impression.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "In 'The War of Art', Steven Pressfield talks about resistance\u2014the force that stops us from doing the work that matters. That resistance showed up daily: in the form of self-doubt, slow weeks, and even skeptical friends. But pushing through those moments became our biggest teacher. The act of showing up, consistently, turned a passion project into a movement.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "Turning Process into Power",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "We began documenting everything: what designs clicked, how clients reacted, when social posts peaked. This data\u2014paired with intuition\u2014became our competitive edge. Like Angela Duckworth\u2019s idea of 'grit', it wasn\u2019t raw talent that propelled us; it was perseverance, passion, and a thousand tiny iterations that made the difference.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "We learned that building a brand isn\u2019t about massive leaps; it\u2019s about momentum. Momentum built on one solid decision after another. One clear email. One extra mockup. One cold DM that landed a collaboration we never expected. Real growth came when we stopped waiting to be discovered and started telling our story louder.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "Lessons for the Builder Within You",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "So what do you do when you have a vision but no blueprint? You build anyway. Start messy. Learn publicly. Let feedback shape the next version. As Bren\u00e9 Brown puts it, 'You can\u2019t get to courage without walking through vulnerability.' Your first 10 prints may flop\u2014but your 11th could change everything.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Here\u2019s what helped us stay grounded: journaling each week to track wins (and losses), reading at least one book a month that challenged our worldview, and building a circle of people who believed in possibility, not perfection. Books like 'Start With Why', 'Atomic Habits', and 'The Lean Startup' weren\u2019t just reads\u2014they were lifelines.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "The Next Chapter is Yours",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "The digital landscape changes by the minute. Staying ahead means more than just keeping up\u2014it requires foresight, creativity, and a willingness to challenge conventions. Through this platform, we'll explore emerging trends, dissect successful strategies, and provide actionable insights you won't find elsewhere.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "You don\u2019t need perfect conditions to begin. You need courage, a decent internet connection, and the humility to start small. If our story proves anything, it\u2019s that great things don\u2019t just happen\u2014they\u2019re built, printed, tested, and reshaped. So grab your vision. We\u2019ll help you sharpen it.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Join us on this journey as we explore what's next in the world of digital innovation, brand storytelling, and creative strategy. The conversation starts here\u2014and we\u2019re just getting warmed up.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     }
+    ],
+    "nodeType": "document"
+   }
+  }
+ },
+ {
+  "sys": {
+   "id": "6y59CZhEyBonqcGU1jhE1C",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "restoMerch"
+    }
+   }
+  },
+  "fields": {
+   "heroHeadline": "Finally You Can Print, Wear and Impress",
+   "heroSubtext": "Enhance your branding with RestoMerch\u2019s personalized products. From stationery to clothing, we provide custom merchandise solutions that help promote and amplify your brand visibility.",
+   "heroImage": [
+    {
+     "sys": {
+      "id": "6pPbDZlKjpna1XgRcLKpQb",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "restorefine floatingpens",
+      "description": "",
+      "file": {
+       "url": "/content/6pPbDZlKjpna1XgRcLKpQb.webp",
+       "contentType": "image/jpeg",
+       "details": {
+        "size": 7182486,
+        "image": {
+         "width": 5000,
+         "height": 3750
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "5fbw1Qfv3Qqp3MPqFK45Hw",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "HOM-000-024-M-Freebie",
+      "description": "",
+      "file": {
+       "url": "/content/5fbw1Qfv3Qqp3MPqFK45Hw.webp",
+       "contentType": "image/jpeg",
+       "details": {
+        "size": 1196094,
+        "image": {
+         "width": 4000,
+         "height": 2667
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "79JtbgK327yU9D0ncSqhB9",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "pexels-oyindamola-taiwo-346083207-18930893",
+      "description": "",
+      "file": {
+       "url": "/content/79JtbgK327yU9D0ncSqhB9.webp",
+       "contentType": "image/jpeg",
+       "details": {
+        "size": 263759,
+        "image": {
+         "width": 3000,
+         "height": 2001
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "7MjXVggDq7xj4TzHfdZjSL",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "pexels-skgphotography-22617996",
+      "description": "",
+      "file": {
+       "url": "/content/7MjXVggDq7xj4TzHfdZjSL.webp",
+       "contentType": "image/jpeg",
+       "details": {
+        "size": 1025156,
+        "image": {
+         "width": 5760,
+         "height": 3840
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "6j90uC12rHO6E3N6taXXQ6",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "restorefine thankyoucard",
+      "description": "",
+      "file": {
+       "url": "/content/6j90uC12rHO6E3N6taXXQ6.webp",
+       "contentType": "image/jpeg",
+       "details": {
+        "size": 7370530,
+        "image": {
+         "width": 2300,
+         "height": 1500
+        }
+       }
+      }
+     }
+    }
+   ],
+   "merchTypes": {
+    "block1": [
+     {
+      "title": "Personalised Stationery",
+      "context": "Supply custom-designed pens, notepads, and business cards that keep your brand in customers' minds."
+     }
+    ],
+    "block2": [
+     {
+      "title": "Custom Clothing and Apparel",
+      "context": "Create uniquely branded uniforms, t-shirts, and aprons that your staff will wear with pride."
+     }
+    ],
+    "block3": [
+     {
+      "title": "Promotional Items",
+      "context": "Develop keychains, mugs, and other promotional items that make great giveaways and keep your brand visible."
+     }
+    ]
+   },
+   "mainGoalHeadline": "And We Make It Easier For You",
+   "mainGoalSubtext": "Simplifying the complex, so you can focus on what matters.",
+   "mainGoalImage": {
+    "sys": {
+     "id": "7Kb3WzzjQfLEc0sTODJTDM",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "merchring",
+     "description": "",
+     "file": {
+      "url": "/content/7Kb3WzzjQfLEc0sTODJTDM.svg",
+      "contentType": "image/svg+xml",
+      "details": {
+       "size": 7754,
+       "image": {
+        "width": 340,
+        "height": 340
+       }
+      }
+     }
+    }
+   },
+   "mainGoalSideImages": [
+    {
+     "sys": {
+      "id": "2rM39HMbZX9HQcu27U4DWq",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "restomerchreq",
+      "description": "",
+      "file": {
+       "url": "/content/2rM39HMbZX9HQcu27U4DWq.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 222401,
+        "image": {
+         "width": 265,
+         "height": 332
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "THYP0GLEvhOOS2WmMIHPY",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "restomerchmedal",
+      "description": "",
+      "file": {
+       "url": "/content/THYP0GLEvhOOS2WmMIHPY.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 14670,
+        "image": {
+         "width": 175,
+         "height": 331
+        }
+       }
+      }
+     }
+    }
+   ],
+   "mainBenefitHeadline": "And These Inspiring Benefits Await You",
+   "mainBenefitSubtext": "To turn your ideas into impactful solutions",
+   "benefitBlock1": {
+    "data": {},
+    "content": [
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Your Brand\nmerchandise",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     }
+    ],
+    "nodeType": "document"
+   },
+   "benefitBlock2": {
+    "typewriterPhrases": [
+     "High Quality Branded Assets",
+     "Align With Your Restaurant's Customers",
+     "Attract Attention To Your Business"
+    ]
+   },
+   "benefitServiceTypes": {
+    "services": [
+     "Business Cards",
+     "Brand Stationery",
+     "Branded Uniforms",
+     "Apparel"
+    ]
+   },
+   "overflowImage": {
+    "sys": {
+     "id": "3AMbzXVbDgf8CMnoJQxtgL",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "restomerchsignature",
+     "description": "",
+     "file": {
+      "url": "/content/3AMbzXVbDgf8CMnoJQxtgL.svg",
+      "contentType": "image/svg+xml",
+      "details": {
+       "size": 3516,
+       "image": {
+        "width": 1639,
+        "height": 176
+       }
+      }
+     }
+    }
+   },
+   "benefitLowerBlocks": [
+    {
+     "sys": {
+      "id": "6Gck34EZKDU7SPmAJji75X",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "globe",
+      "description": "",
+      "file": {
+       "url": "/content/6Gck34EZKDU7SPmAJji75X.webp",
+       "contentType": "image/png",
+       "details": {
+        "size": 4090959,
+        "image": {
+         "width": 1716,
+         "height": 1711
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "55vivH1tW3sVpylwNB0pBu",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "commsavatar",
+      "description": "",
+      "file": {
+       "url": "/content/55vivH1tW3sVpylwNB0pBu.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 9910104,
+        "image": {
+         "width": 112,
+         "height": 112
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "sMm8TR4TCYyZlSpTJPgSl",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "commstext",
+      "description": "",
+      "file": {
+       "url": "/content/sMm8TR4TCYyZlSpTJPgSl.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 34240,
+        "image": {
+         "width": 226,
+         "height": 97
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "7seqnNCSENzqvtLQB5BGSc",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "iterationschart",
+      "description": "",
+      "file": {
+       "url": "/content/7seqnNCSENzqvtLQB5BGSc.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 4070,
+        "image": {
+         "width": 286,
+         "height": 221
+        }
+       }
+      }
+     }
+    }
+   ],
+   "benefitLowerBlocksText": {
+    "block1": [
+     {
+      "des": "",
+      "headline": "Building For Future"
+     }
+    ],
+    "block2": [
+     {
+      "des": "This means just as much to us, reach us anytime",
+      "headline": "Reliable 24h Support"
+     }
+    ],
+    "block3": [
+     {
+      "des": "As many needed to achieve excellence",
+      "headline": "Iterations"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "sys": {
+   "id": "3ig56cyB42oxUDp0sA6kWM",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "restoMedia"
+    }
+   }
+  },
+  "fields": {
+   "heroHeadline": "Shot, Shared, & Selling Out",
+   "heroSubtext": "From perfectly lit plates to behind-the-scenes reels, we turn your business into the content your audience didn't know they needed. This is digital media, tailored for visibility and built for connection.",
+   "heroImage": [
+    {
+     "sys": {
+      "id": "1fE6gozEPqZlpYufkvRt3o",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "rmediahero",
+      "description": "",
+      "file": {
+       "url": "/content/1fE6gozEPqZlpYufkvRt3o.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 2513448,
+        "image": {
+         "width": 528,
+         "height": 326
+        }
+       }
+      }
+     }
+    }
+   ],
+   "mainServiceTitle": "Dynamic Social Media and Content Services",
+   "mainServiceSubtext": "Expertly managing your social media with high-quality content, we enhance visibility and engagement for your brand.",
+   "mainService1Image": {
+    "sys": {
+     "id": "69iQLLAwJ6kw0cFjNiUCzL",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "pexels-fauxels-3184431",
+     "description": "",
+     "file": {
+      "url": "/content/69iQLLAwJ6kw0cFjNiUCzL.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 2163873,
+       "image": {
+        "width": 4004,
+        "height": 6000
+       }
+      }
+     }
+    }
+   },
+   "mainService1": {
+    "title": "Social Media Management",
+    "description": "Manage your social media platforms to enhance interaction and attract new customers."
+   },
+   "mainService2Image": {
+    "sys": {
+     "id": "60r3CD4RPuBs65KneKiaWl",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "restophotography",
+     "description": "",
+     "file": {
+      "url": "/content/60r3CD4RPuBs65KneKiaWl.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 1081009,
+       "image": {
+        "width": 1600,
+        "height": 2400
+       }
+      }
+     }
+    }
+   },
+   "mainService2": {
+    "title": "Photography",
+    "description": "Capture high-quality images of your products and services that tell your brand\u2019s story."
+   },
+   "mainService3Image": {
+    "sys": {
+     "id": "3WdcWF84ufT7uO65PWfN9p",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "pexels-cottonbro-3296434",
+     "description": "",
+     "file": {
+      "url": "/content/3WdcWF84ufT7uO65PWfN9p.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 680028,
+       "image": {
+        "width": 2832,
+        "height": 4240
+       }
+      }
+     }
+    }
+   },
+   "mainService3": {
+    "title": "Videography",
+    "description": "Produce compelling videos that highlight your business\u2019s unique offerings and engage your audience."
+   },
+   "mainService4Image": {
+    "sys": {
+     "id": "2yHt5D1sVmSk5duFbi6qKM",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "pexels-pixabay-262438",
+     "description": "",
+     "file": {
+      "url": "/content/2yHt5D1sVmSk5duFbi6qKM.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 1378191,
+       "image": {
+        "width": 4592,
+        "height": 3056
+       }
+      }
+     }
+    }
+   },
+   "mainService4": {
+    "title": "Content Strategy",
+    "description": "Develop a content strategy that aligns with your marketing goals and speaks directly to your audience."
+   },
+   "mainBenefitHeadline": "And These Inspiring Benefits Await You",
+   "mainBenefitSubtext": "To turn your ideas into impactful solutions",
+   "benefitBlock1": {
+    "data": {},
+    "content": [
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Showcase your\nBusiness",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     }
+    ],
+    "nodeType": "document"
+   },
+   "benefitBlock2": {
+    "typewriterPhrases": [
+     "Enhance Interaction & Attract New Customers",
+     "Compelling Video Compositions",
+     "Strategy That Speaks Directly To Your Audience"
+    ]
+   },
+   "benefitLowerBlocks": [
+    {
+     "sys": {
+      "id": "6Gck34EZKDU7SPmAJji75X",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "globe",
+      "description": "",
+      "file": {
+       "url": "/content/6Gck34EZKDU7SPmAJji75X.webp",
+       "contentType": "image/png",
+       "details": {
+        "size": 4090959,
+        "image": {
+         "width": 1716,
+         "height": 1711
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "55vivH1tW3sVpylwNB0pBu",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "commsavatar",
+      "description": "",
+      "file": {
+       "url": "/content/55vivH1tW3sVpylwNB0pBu.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 9910104,
+        "image": {
+         "width": 112,
+         "height": 112
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "sMm8TR4TCYyZlSpTJPgSl",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "commstext",
+      "description": "",
+      "file": {
+       "url": "/content/sMm8TR4TCYyZlSpTJPgSl.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 34240,
+        "image": {
+         "width": 226,
+         "height": 97
+        }
+       }
+      }
+     }
+    },
+    {
+     "sys": {
+      "id": "7seqnNCSENzqvtLQB5BGSc",
+      "type": "Asset"
+     },
+     "fields": {
+      "title": "iterationschart",
+      "description": "",
+      "file": {
+       "url": "/content/7seqnNCSENzqvtLQB5BGSc.svg",
+       "contentType": "image/svg+xml",
+       "details": {
+        "size": 4070,
+        "image": {
+         "width": 286,
+         "height": 221
+        }
+       }
+      }
+     }
+    }
+   ],
+   "benefitLowerBlocksText": {
+    "block1": [
+     {
+      "des": "",
+      "headline": "Building For Future"
+     }
+    ],
+    "block2": [
+     {
+      "des": "This means just as much to us, reach us anytime",
+      "headline": "Reliable 24h Support"
+     }
+    ],
+    "block3": [
+     {
+      "des": "As many needed to achieve excellence",
+      "headline": "Iterations"
+     }
+    ]
+   },
+   "benefitServiceTypes": {
+    "services": [
+     "Photography",
+     "Videography",
+     "Content Creation",
+     "Social Media Strategy"
+    ]
+   },
+   "overflowImage": {
+    "sys": {
+     "id": "3QDKImjsJEMOMLrkfrOKxt",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "restomediasignature",
+     "description": "",
+     "file": {
+      "url": "/content/3QDKImjsJEMOMLrkfrOKxt.svg",
+      "contentType": "image/svg+xml",
+      "details": {
+       "size": 3024,
+       "image": {
+        "width": 1542,
+        "height": 172
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "sys": {
+   "id": "ZKnGlZmCtrKEuXLgGnbgu",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "services"
+    }
+   }
+  },
+  "fields": {
+   "heroHeadline": "Transforming Visions Into Impactful Brands",
+   "heroSubtext": "From concept to creation, we craft brands that resonate, inspire, and drive results. Our team blends strategy, creativity, and innovation to build identities that stand out in a crowded world.",
+   "heroImage": {
+    "sys": {
+     "id": "58589ZtFhgkM7cfuCkYhu9",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "servicesherographic",
+     "description": "",
+     "file": {
+      "url": "/content/58589ZtFhgkM7cfuCkYhu9.svg",
+      "contentType": "image/svg+xml",
+      "details": {
+       "size": 4179,
+       "image": {
+        "width": 638,
+        "height": 588
+       }
+      }
+     }
+    }
+   },
+   "heroMarquee": "RestoBranding. RestoPrinting. RestoMerch. RestoMedia. RestoWeb",
+   "serviceHeadline": "Our Services",
+   "serviceSubtext": "Shaping Brands with Purpose and Precision",
+   "subService1Image": {
+    "sys": {
+     "id": "49iPopd70kALLGJSYzb7m5",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "restorefine bag+box",
+     "description": "",
+     "file": {
+      "url": "/content/49iPopd70kALLGJSYzb7m5.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 3606713,
+       "image": {
+        "width": 4500,
+        "height": 3200
+       }
+      }
+     }
+    }
+   },
+   "subService1": {
+    "title": "RestoBranding",
+    "content": "Our branding service dives deep into what makes your business unique, creating a powerful identity that not only stands out but connects with your audience on every level."
+   },
+   "subService2Image": {
+    "sys": {
+     "id": "WPhznFPtKyvmITbcSZYDM",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "iPhone15Mockup",
+     "description": "",
+     "file": {
+      "url": "/content/WPhznFPtKyvmITbcSZYDM.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 17213553,
+       "image": {
+        "width": 6000,
+        "height": 4500
+       }
+      }
+     }
+    }
+   },
+   "subService2": {
+    "title": "RestoWeb",
+    "content": "Build a digital space that's truly yours"
+   },
+   "subService3Image": {
+    "sys": {
+     "id": "7bVUdNU29vNPFZZLtNqfvX",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "restoprint-demo",
+     "description": "",
+     "file": {
+      "url": "/content/7bVUdNU29vNPFZZLtNqfvX.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 1056247,
+       "image": {
+        "width": 3953,
+        "height": 5929
+       }
+      }
+     }
+    }
+   },
+   "subService3": {
+    "title": "RestoPrint",
+    "content": "Your vision on paper, with quality you can see and feel"
+   },
+   "subService4": {
+    "sys": {
+     "id": "1WMDtQyx7kejnzcaBGUMZB",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "restomedia-photography",
+     "description": "",
+     "file": {
+      "url": "/content/1WMDtQyx7kejnzcaBGUMZB.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 560674,
+       "image": {
+        "width": 1366,
+        "height": 2048
+       }
+      }
+     }
+    }
+   },
+   "subService04": {
+    "title": "RestoMedia",
+    "content": "Frame the taste and savour the experience"
+   },
+   "subService5Image": {
+    "sys": {
+     "id": "7GiFTYjsF7s47FBpaVs0ej",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "restomerch-demo",
+     "description": "",
+     "file": {
+      "url": "/content/7GiFTYjsF7s47FBpaVs0ej.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 1442780,
+       "image": {
+        "width": 4000,
+        "height": 6000
+       }
+      }
+     }
+    }
+   },
+   "subService5": {
+    "title": "RestoMerch",
+    "content": "Represent you in your style"
+   },
+   "altService1": {
+    "tags": [
+     "UX/UI Research & Wireframing",
+     "Responsive Web Design",
+     "Conversion-Focused Landing Pages",
+     "Design System Implementation",
+     "Prototyping with Figma"
+    ],
+    "title": "Web Design",
+    "number": "01",
+    "description": "We design clean, modern, and highly functional websites that blend aesthetics with usability. Whether you're launching a new product or revamping your digital presence, we ensure every detail is crafted to match your brand's tone, vision, and audience expectations."
+   },
+   "altService2": {
+    "tags": [
+     "Full-Stack Development",
+     "API Architecture & Integration",
+     "Content Management Systems",
+     "Custom Web Applications",
+     "Performance Optimization"
+    ],
+    "title": "Software Development",
+    "number": "02",
+    "description": "From concept to deployment, we build secure, scalable, and high-performing digital products tailored to your business goals. Our solutions cover everything from intuitive frontends to powerful backend systems, ensuring a seamless user experience across all platforms."
+   },
+   "altService3": {
+    "tags": [
+     "Menu Content Structuring",
+     "Visual Layout & Print Design",
+     "Menu Engineering (High-Margin Placement)",
+     "Bulk Printing & Finishing",
+     "Menu Translations & Localization"
+    ],
+    "title": "Restaurant Menu",
+    "number": "03",
+    "description": "We design and structure menus that not only reflect your restaurant\u2019s unique identity but also guide customer decisions through clear layout and strategic item placement. Our printing solutions ensure consistent quality and durability across all formats."
+   },
+   "altService4": {
+    "tags": [
+     "Logo Design & Typography",
+     "Visual Identity Systems",
+     "Brand Strategy & Positioning",
+     "Social Media Design Kits",
+     "Brand Guidelines Documentation"
+    ],
+    "title": "Brand Identity",
+    "number": "04",
+    "description": "Your brand is more than a logo \u2014 it's how the world perceives you. We build compelling brand identities that communicate your mission, establish trust, and leave a lasting impression across all customer touchpoints."
+   }
+  }
+ },
+ {
+  "sys": {
+   "id": "30ejQTBPwJeuMBmpd30dWk",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "blogPost"
+    }
+   }
+  },
+  "fields": {
+   "title": "Brand Consistency is Boring. That\u2019s Why It Works",
+   "authorName": "Wally Nomad",
+   "authorImage": {
+    "sys": {
+     "id": "7cWJM2f20Su3Jh7nXDx8U4",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "blogauthorholder",
+     "description": "",
+     "file": {
+      "url": "/content/7cWJM2f20Su3Jh7nXDx8U4.webp",
+      "contentType": "image/jpeg",
+      "details": {
+       "size": 849992,
+       "image": {
+        "width": 3024,
+        "height": 4032
+       }
+      }
+     }
+    }
+   },
+   "blogDate": "2025-05-18T14:00+00:00",
+   "blogThumbnail": {
+    "sys": {
+     "id": "6dhDDeyBtZhY2OROwjMUtX",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "blogmesh",
+     "description": "",
+     "file": {
+      "url": "/content/6dhDDeyBtZhY2OROwjMUtX.svg",
+      "contentType": "image/svg+xml",
+      "details": {
+       "size": 22587,
+       "image": {
+        "width": 352,
+        "height": 230
+       }
+      }
+     }
+    }
+   },
+   "blogContent": {
+    "data": {},
+    "content": [
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Brand consistency doesn\u2019t win awards\u2014but it wins trust. In a world obsessed with trends and virality, the quiet power of showing up the same way, every single time, is grossly underestimated. Yet, ask any legacy brand\u2014Apple, Nike, or Coca-Cola\u2014and they\u2019ll tell you: consistency is the engine of belief.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "It might not feel sexy to use the same hex codes, fonts, or tone of voice over and over. But humans are wired for patterns. Familiarity breeds comfort. Comfort breeds loyalty. And loyalty? That breeds conversions. Still, many new brands burn out chasing novelty. What they forget is this: when everything is constantly changing, consistency becomes the disruption.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "The Psychology of Trust",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "According to Dr. Robert Cialdini\u2019s *Influence: The Psychology of Persuasion*, one of the biggest factors that drives people to say 'yes' is consistency. Not just in behavior, but in messaging. When your brand sounds the same on your Instagram post as it does on a support call, your audience subconsciously starts to trust you more.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Think about the last time you recommended a brand to a friend. Was it because they shocked you with randomness, or because you knew exactly what to expect? That\u2019s the thing\u2014consistency doesn\u2019t just build recognition, it builds reliability. And in a noisy digital world, reliability is rare.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "Real Brands, Real Results",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Take Airbnb, for instance. They\u2019ve maintained the same design language, voice, and UX ethos for over a decade\u2014welcoming, inclusive, and user-centered. When they launched 'Live There' as a campaign, it didn\u2019t feel like a pivot. It felt like a natural evolution of their belief that travel should be local, human, and personal.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Or look at Netflix. Whether you're watching on a smart TV, iPhone, or web browser, the red logo, dark UI, and preview autoplay remain consistent. It\u2019s why users return: they know the experience before they even log in. It\u2019s not about surprise\u2014it\u2019s about assurance.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "But Isn\u2019t Consistency\u2026 Boring?",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Yes\u2014and that\u2019s why it works. Seth Godin once wrote, *'People do not buy goods and services. They buy relations, stories, and magic.'* And that magic? It\u2019s not in the glitter. It\u2019s in the repetition of a promise kept. Every. Single. Time.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Consistency doesn\u2019t mean stagnancy. It means anchoring your brand in recognizable values and visuals while allowing room to grow. The best brands don\u2019t reinvent themselves weekly\u2014they evolve with intentionality. There\u2019s a difference between being consistently fresh and chaotically new.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "\n",
+        "nodeType": "text"
+       },
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "What You Can Do Today",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "If you\u2019re a founder, designer, or marketer, ask yourself this: would someone recognize your brand in the dark? Would they know your tone in an email if your logo was stripped out? If not\u2014it\u2019s time to tighten the ship.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Start with a brand playbook: your tone of voice, your typography, your purpose, your visual DNA. Then apply it everywhere\u2014your proposals, your tweets, your customer service scripts. The goal isn\u2019t perfection; it\u2019s predictability. Predictability creates comfort, and comfort leads to conversion.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ],
+        "value": "Consistency Is the New Creativity",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "heading-3"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "We often chase creativity as if it\u2019s synonymous with unpredictability. But the best creatives know that constraints breed innovation. Within the container of consistency, we find ways to innovate without losing ourselves. You don\u2019t need to be louder\u2014you need to be clearer. Clear is consistent. Clear converts.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "At 100K Prints, we\u2019ve built our success not on one viral post, but on a thousand consistent messages. It\u2019s not glamorous, but it\u2019s magnetic. And if you want to build something that lasts, that people come back to without second guessing\u2014you already know what to do.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     },
+     {
+      "data": {},
+      "content": [
+       {
+        "data": {},
+        "marks": [],
+        "value": "Brand consistency is boring. That\u2019s exactly why it works.",
+        "nodeType": "text"
+       }
+      ],
+      "nodeType": "paragraph"
+     }
+    ],
+    "nodeType": "document"
+   }
+  }
+ },
+ {
+  "sys": {
+   "id": "XfhCriML9piZujRwHtunQ",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "reviews"
+    }
+   }
+  },
+  "fields": {
+   "titile": "Himalayan DineIn",
+   "clientLogo": {
+    "sys": {
+     "id": "1FR8ywBKPnPqj3rONjQpwB",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "himalayanlogo",
+     "description": "",
+     "file": {
+      "url": "/content/1FR8ywBKPnPqj3rONjQpwB.svg",
+      "contentType": "image/svg+xml",
+      "details": {
+       "size": 1067783,
+       "image": {
+        "width": 892,
+        "height": 595
+       }
+      }
+     }
+    }
+   },
+   "clientReviewContent": {
+    "clientName": "Raj",
+    "clientReview": "The print quality was amazing, and I couldn't believe how affordable it was compared to my last supplier. Great service and fast delivery!",
+    "restaurantName": "Himalayan DineIn"
+   }
+  }
+ },
+ {
+  "sys": {
+   "id": "6Zu9M9XpPT6BLYCX49Xex5",
+   "type": "Entry",
+   "contentType": {
+    "sys": {
+     "id": "reviews"
+    }
+   }
+  },
+  "fields": {
+   "titile": "Favourite Spot",
+   "clientLogo": {
+    "sys": {
+     "id": "6AD3nv1iQaB2WBbg5KgyoU",
+     "type": "Asset"
+    },
+    "fields": {
+     "title": "favouritespot logo",
+     "description": "",
+     "file": {
+      "url": "/content/6AD3nv1iQaB2WBbg5KgyoU.webp",
+      "contentType": "image/png",
+      "details": {
+       "size": 83059,
+       "image": {
+        "width": 1862,
+        "height": 1815
+       }
+      }
+     }
+    }
+   },
+   "clientReviewContent": {
+    "clientName": "Balraj",
+    "clientReview": "RestoRefine Studios gave our caf\u00e9 a fresh look with a great logo redesign and incredible food photos. The photos really improved our social media presence, which has helped bring in more customers. Highly recommend them for creative and professional work in Glasgow!",
+    "restaurantName": "Favourite Spot"
+   }
+  }
+ }
+]

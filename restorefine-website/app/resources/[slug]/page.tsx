@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = stripBrandSuffix(`${entry.fields?.title || "Blog Post"}`);
   const socialTitle = withBrandSuffix(title);
   const thumbnail = entry.fields?.blogThumbnail
-    ? "https:" + entry.fields.blogThumbnail.fields.file.url
+    ? entry.fields.blogThumbnail.fields.file.url
     : undefined;
   return {
     title: `${title}`,
@@ -128,7 +128,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const title = entry.fields?.title || 'Blog Title';
   const author = entry.fields?.authorName || 'Author';
-  const thumbnail = entry.fields?.blogThumbnail ? 'https:' + entry.fields.blogThumbnail.fields.file.url : '/placeholder.svg';
+  const thumbnail = entry.fields?.blogThumbnail ? entry.fields.blogThumbnail.fields.file.url : '/placeholder.svg';
   const dateRaw = entry.fields?.blogDate || 'Date';
   const date = new Date(dateRaw).toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
 
@@ -166,7 +166,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <div className="my-8">
                     <div className="relative aspect-[16/9]">
                       <Image
-                        src={'https:' + node.data.target.fields.file.url}
+                        src={node.data.target.fields.file.url}
                         alt={node.data.target.fields.title || ''}
                         fill
                         quality={95}

@@ -44,7 +44,7 @@ async function Services() {
     subServices.push({
       title,
       description: content,
-      image: img ? 'https:' + img.fields.file.url : '/placeholder.svg',
+      image: img ? img.fields.file.url : '/placeholder.svg',
       href: `/services/${title.toLowerCase().replace('resto', '')}`,
     });
   }

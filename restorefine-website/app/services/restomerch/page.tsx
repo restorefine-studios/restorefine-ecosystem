@@ -24,14 +24,14 @@ async function fetchMerchData() {
 
   const heroHeadline = entry.fields?.heroHeadline || 'Merchandise That Speaks';
   const heroSubtext = entry.fields?.heroSubtext || 'Custom merchandise that resonates.';
-  const heroImage = entry.fields?.heroImage ? entry.fields.heroImage.map((img: any) => 'https:' + img.fields.file.url) : [];
+  const heroImage = entry.fields?.heroImage ? entry.fields.heroImage.map((img: any) => img.fields.file.url) : [];
 
   const mainServiceTitle = entry.fields?.mainServiceTitle || 'Define Your Merch Identity';
   const mainServiceSubtext = entry.fields?.mainServiceSubtext || 'Shaping merchandise through creative strategy.';
   const merchTypes = entry.fields?.merchTypes || { block1: [], block2: [], block3: [] };
   const features = [
     ...merchTypes.block1.map((service: any, index: number) => {
-      const image = entry.fields?.[`mainService${index+1}Image`] ? 'https:' + entry.fields[`mainService${index+1}Image`].fields.file.url : '/placeholder.svg';
+      const image = entry.fields?.[`mainService${index+1}Image`] ? entry.fields[`mainService${index+1}Image`].fields.file.url : '/placeholder.svg';
       return {
         title: service.title,
         description: service.context,
@@ -39,7 +39,7 @@ async function fetchMerchData() {
       };
     }),
     ...merchTypes.block2.map((service: any, index: number) => {
-      const image = entry.fields?.[`mainService${index+2}Image`] ? 'https:' + entry.fields[`mainService${index+2}Image`].fields.file.url : '/placeholder.svg';
+      const image = entry.fields?.[`mainService${index+2}Image`] ? entry.fields[`mainService${index+2}Image`].fields.file.url : '/placeholder.svg';
       return {
         title: service.title,
         description: service.context,
@@ -47,7 +47,7 @@ async function fetchMerchData() {
       };
     }),
     ...merchTypes.block3.map((service: any, index: number) => {
-      const image = entry.fields?.[`mainService${index+3}Image`] ? 'https:' + entry.fields[`mainService${index+3}Image`].fields.file.url : '/placeholder.svg';
+      const image = entry.fields?.[`mainService${index+3}Image`] ? entry.fields[`mainService${index+3}Image`].fields.file.url : '/placeholder.svg';
       return {
         title: service.title,
         description: service.context,
@@ -58,25 +58,25 @@ async function fetchMerchData() {
 
   const mainGoalHeadline = entry.fields?.mainBenefitHeadline  || 'And These Inspiring Benefits Await You';
   const mainGoalSubtext = entry.fields?.mainBenefitSubtext || 'To turn your ideas into impactful solutions';
-  const mainGoalSideImage = entry.fields?.mainGoalSideImages ? entry.fields.mainGoalSideImages.map((img: any) => 'https:' + img.fields.file.url) : [];
+  const mainGoalSideImage = entry.fields?.mainGoalSideImages ? entry.fields.mainGoalSideImages.map((img: any) => img.fields.file.url) : [];
 
   const mainBenefitHeadline = entry.fields?.mainGoalHeadline || 'And We Make It Easier For You';
   const mainBenefitSubtext = entry.fields?.mainGoalSubtext   || 'Simplifying the complex, so you can focus on what matters.';
   const benefitBlock1 = entry.fields?.benefitBlock1 ? documentToReactComponents(entry.fields.benefitBlock1, {
     renderNode: {
       [BLOCKS.EMBEDDED_ASSET]: (node) => (
-        <Image src={'https:' + node.data.target.fields.file.url} alt={node.data.target.fields.title || ''} />
+        <Image src={node.data.target.fields.file.url} alt={node.data.target.fields.title || ''} />
       ),
     },
   }) : <p>Make Your Request</p>;
   const benefitBlock2 = entry.fields?.benefitBlock2 || { typewriterPhrases: [] };
   const benefitServiceTypes = entry.fields?.benefitServiceTypes || { services: [] };
 
-  const benefitLowerBlocks = entry.fields?.benefitLowerBlocks ? entry.fields.benefitLowerBlocks.map((img: any) => 'https:' + img.fields.file.url) : [];
+  const benefitLowerBlocks = entry.fields?.benefitLowerBlocks ? entry.fields.benefitLowerBlocks.map((img: any) => img.fields.file.url) : [];
   const benefitLowerBlocksText = entry.fields?.benefitLowerBlocksText || { block1: [], block2: [], block3: [] };
 
-  const mainGoalImage = entry.fields?.mainGoalImage ? 'https:' + entry.fields.mainGoalImage.fields.file.url : '/placeholder.svg';
-  const overflowImage = entry.fields?.overflowImage ? 'https:' + entry.fields.overflowImage.fields.file.url : '/restomerchsignature.svg';
+  const mainGoalImage = entry.fields?.mainGoalImage ? entry.fields.mainGoalImage.fields.file.url : '/placeholder.svg';
+  const overflowImage = entry.fields?.overflowImage ? entry.fields.overflowImage.fields.file.url : '/restomerchsignature.svg';
 
   return {
     hero: { titletop: 'Merchandise That', titlebottom: 'Speaks Volumes', description: heroSubtext, image: heroImage[0] },
