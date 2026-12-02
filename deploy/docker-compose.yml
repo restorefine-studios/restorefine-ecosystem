@@ -1,0 +1,104 @@
+# RestoRefine website and CMS on the shared server. Reached only through the
+# Cloudflare Tunnel: no ports are opened on the server.
+name: restorefine-web
+
+x-limits: &small
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  db:
+    <<: *small
+    image: postgres:18.1-alpine
+    environment:
+      POSTGRES_DB: restoweb
+      POSTGRES_USER: restoweb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [dbdata:/var/lib/postgresql]
+    networks: [data]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U restoweb -d restoweb"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Gives the app user (1001) the shared uploads folder, then exits
+  uploads-init:
+    image: busybox:1.37.0
+    command: ["sh", "-c", "chown -R 1001:1001 /uploads"]
+    volumes: [uploads:/uploads]
+    network_mode: none
+
+  website:
+    <<: *small
+    image: restorefine-website:server
+    build:
+      context: ../restorefine-website
+      args:
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+    environment:
+      DATABASE_URL: postgres://restoweb:${POSTGRES_PASSWORD}@db:5432/restoweb
+      SESSION_SECRET: ${WEBSITE_SESSION_SECRET:?set WEBSITE_SESSION_SECRET in .env}
+      UPLOADS_DIR: /uploads
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-}
+      RESEND_TO_EMAIL: ${RESEND_TO_EMAIL:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+    volumes: [uploads:/uploads:ro, webcache:/app/.next/cache]
+    networks: [data, web]
+    mem_limit: 768m
+    depends_on:
+      db: { condition: service_healthy }
+      uploads-init: { condition: service_completed_successfully }
+
+  cms:
+    <<: *small
+    image: restorefine-cms:server
+    build: { context: ../cms }
+    environment:
+      DATABASE_URL: postgres://restoweb:${POSTGRES_PASSWORD}@db:5432/restoweb
+      SESSION_SECRET: ${CMS_SESSION_SECRET:?set CMS_SESSION_SECRET in .env}
+      UPLOADS_DIR: /uploads
+    volumes: [uploads:/uploads]
+    networks: [data, web]
+    mem_limit: 512m
+    depends_on:
+      db: { condition: service_healthy }
+      uploads-init: { condition: service_completed_successfully }
+
+  # A database dump and an uploads archive every night, kept for 14 days
+  backup:
+    <<: *small
+    image: postgres:18.1-alpine
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [uploads:/uploads:ro, ./backups:/backups, ./backup.sh:/backup.sh:ro]
+    entrypoint: ["sh", "-c", "while true; do sh /backup.sh; sleep 86400; done"]
+    networks: [data]
+    # A cap, not what it uses: idle it's 1-2 MB, a nightly run peaks around 30 MB
+    mem_limit: 64m
+    depends_on:
+      db: { condition: service_healthy }
+
+  cloudflared:
+    <<: *small
+    image: cloudflare/cloudflared:2025.11.1
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    networks: [web]
+    mem_limit: 128m
+    depends_on: [website, cms]
+
+volumes:
+  dbdata:
+  uploads:
+  webcache:
+
+networks:
+  data: { internal: true }
+  web:

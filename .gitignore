@@ -5,6 +5,8 @@
 !/cms/
 !/connect-rr/
 !/countdown/
+!/db/
+!/deploy/
 
 # OS junk
 .DS_Store
