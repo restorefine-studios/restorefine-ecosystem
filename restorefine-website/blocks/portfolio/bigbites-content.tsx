@@ -59,8 +59,8 @@ const tocItems = [
 ];
 
 const designImages = [
-  "/work/bigbites/Artboard 1@4x.webp",
-  "/work/bigbites/Artboard 2@4x.webp",
+  "/work/bigbites/artboard-1.webp",
+  "/work/bigbites/artboard-2.webp",
 ];
 
 

@@ -59,7 +59,7 @@ const tocItems = [
 ];
 
 const designImages = Array.from({ length: 10 }, (_, i) =>
-  `/work/quiknest/docs/Artboard ${i + 1}@2x-100.webp`
+  `/work/quiknest/docs/artboard-${i + 1}.webp`
 );
 
 

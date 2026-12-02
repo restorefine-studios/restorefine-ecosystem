@@ -17,7 +17,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "psychology-behind-viral-food-content",
     title: "The Psychology Behind Viral Food Content",
-    thumbnail: "/blog-thumbnail/psychology-behind-viral-food-content.png",
+    thumbnail: "/uploads/blog-images/thumbnail/psychology-behind-viral-food-content.webp",
     thumbnailAlt: "The psychology behind viral food content — why food videos go viral on TikTok and Instagram",
     author: "Restorefine Team",
     authorImage: "/restorefine-logowhite.svg",

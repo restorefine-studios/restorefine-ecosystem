@@ -5,7 +5,7 @@ import { ExpandingCta } from "./expanding-cta";
 import { LightHeader, SectionHeading } from "./case-heading";
 
 const brandImages = Array.from({ length: 10 }, (_, i) =>
-  `/work/masala/docs/Artboard ${i}@2x-100.webp`
+  `/work/masala/docs/artboard-${i}.webp`
 );
 
 const services = [
