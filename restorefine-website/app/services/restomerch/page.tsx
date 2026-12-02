@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import RMerch from "@/blocks/service/rmerch";
 
 export const metadata: Metadata = {
+  // Old page: kept online, but out of search results and the sitemap
+  robots: { index: false, follow: true },
   title: "RestoMerch — Branded Merchandise for Restaurants",
   description:
     "Turn your restaurant into a lifestyle brand with RestoRefine's RestoMerch service. Custom branded merchandise — uniforms, tote bags, packaging, and more — designed for hospitality businesses.",

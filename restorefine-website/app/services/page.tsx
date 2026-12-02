@@ -5,6 +5,8 @@ import { getEntry } from "@/lib/contentful";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  // Old page: kept online, but out of search results and the sitemap
+  robots: { index: false, follow: true },
   title: "Our Services",
   description:
     "Explore RestoRefine's full suite of services for restaurants and hospitality brands: branding, web design, print, merchandise, social media, and photography.",

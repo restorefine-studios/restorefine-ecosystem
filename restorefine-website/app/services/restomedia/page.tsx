@@ -6,6 +6,8 @@ import RMedia from "@/blocks/service/rmedia";
 import { getCmsCaseStudies } from "@/lib/portfolio-db";
 
 export const metadata: Metadata = {
+  // Old page: kept online, but out of search results and the sitemap
+  robots: { index: false, follow: true },
   title: "RestoMedia — Restaurant Photography & Videography",
   description:
     "Elevate your restaurant's visual presence with RestoRefine's RestoMedia service. Professional food photography, restaurant videography, and content creation tailored for hospitality brands.",

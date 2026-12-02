@@ -70,6 +70,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ? entry.fields.blogThumbnail.fields.file.url
     : undefined;
   return {
+    // Old post from before the CMS: kept online, but out of search results
+    robots: { index: false, follow: true },
     title: `${title}`,
     description: `Read "${title}" on the RestoRefine blog — insights on restaurant branding, design, and hospitality marketing.`,
     alternates: { canonical },
