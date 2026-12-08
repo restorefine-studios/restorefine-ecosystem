@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { useStill } from "@/lib/use-still";
 import type { PageContent } from "@/lib/homepageData";
 
 type Step = PageContent["process"]["steps"][number];
@@ -33,7 +34,8 @@ function ProcessStep({ step, index, total, progress, reduce }: { step: Step; ind
 }
 
 export function ProcessSteps({ steps }: { steps: Step[] }) {
-  const reduce = Boolean(useReducedMotion());
+  // Finished (letters filled, text full) for server HTML, screenshot tools and reduced motion
+  const reduce = useStill();
   const ref = useRef<HTMLOListElement>(null);
   // 0 as the steps enter the lower part of the screen, 1 once they reach its upper third
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.35"] });

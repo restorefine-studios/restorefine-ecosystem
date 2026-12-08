@@ -13,7 +13,7 @@ import { FaqAccordion } from "@/blocks/home/faq-accordion";
 import { ResourcesTabs, type PostSummary } from "@/blocks/home/resources-tabs";
 import { GOOGLE_REVIEWS, FEATURED_REVIEW_ID, type Review } from "./google-reviews";
 import { CallAction, EnquireAction, WhatsAppAction } from "./actions";
-import { EnquiryForm } from "./enquiry-form";
+import { EnquiryCta } from "@/blocks/enquiry-cta";
 import { AreasV2 } from "./areas";
 import { FounderSpotlight, type Founder } from "./founders";
 import { CountUp } from "./count-up";
@@ -52,7 +52,7 @@ const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
 };
 
 /* Generated with Higgsfield, in the order of homeContent.industries.items */
-const INDUSTRY_IMAGES = [
+export const INDUSTRY_IMAGES = [
   { src: "/industries/hospitality.webp", alt: "A chef finishing plated dishes on the pass of a busy Glasgow restaurant" },
   { src: "/industries/sport-leisure.webp", alt: "Padel rackets and balls on a blue indoor court during play" },
   { src: "/industries/lifestyle.webp", alt: "Lifestyle brand packaging, a tote bag and coffee on a table by a Glasgow window" },
@@ -111,7 +111,7 @@ async function getFounders(): Promise<{ headline: string; subtext: string; found
   };
 }
 
-async function getLatestPosts(limit: number): Promise<PostSummary[]> {
+export async function getLatestPosts(limit: number): Promise<PostSummary[]> {
   let supa: PostSummary[] = [];
   try {
     supa = (await getSupaPosts()).map((p) => ({ slug: p.slug, title: p.title, thumbnail: p.thumbnail, thumbnailAlt: p.thumbnail_alt, date: p.date }));
@@ -509,7 +509,8 @@ export function WhyChoose({ c = homeContent }: { c?: PageContent } = {}) {
   );
 }
 
-export function Reviews({ reviews, c = homeContent }: { reviews: Review[]; c?: PageContent }) {
+/** `heading`: location pages set their own section title */
+export function Reviews({ reviews, c = homeContent, heading = "What Our Clients Are Saying." }: { reviews: Review[]; c?: PageContent; heading?: string }) {
   const all = [...reviews, ...GOOGLE_REVIEWS];
   const featured = all.find((r) => r.id === FEATURED_REVIEW_ID) ?? all[0];
   const ordered = featured ? [featured, ...all.filter((r) => r !== featured)] : all;
@@ -519,7 +520,7 @@ export function Reviews({ reviews, c = homeContent }: { reviews: Review[]; c?: P
         <div className="v2-wrap">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="v2-h2 max-w-[14ch]">
-              <DualTone text="What Our Clients Are Saying." tail="Are Saying." dark />
+              <DualTone text={heading} tail="Are Saying." dark />
             </h2>
             <a {...googleReviewsLinkProps} className="group flex items-center gap-4 no-underline" aria-label="Rated 5.0 on Google, read our reviews">
               <span className="v2-stat">5.0</span>
@@ -620,43 +621,10 @@ export function FaqV2({ c = homeContent }: { c?: PageContent } = {}) {
   );
 }
 
-/* Closing card in brand red, the form beside it */
+/* Closing enquiry, the site-wide EnquiryCta. Location pages render the heading as an h2. */
 export function Enquiry({ c = homeContent }: { c?: PageContent } = {}) {
-  /* Location pages render the heading as an H2 and add the two actions under the copy */
-  const finalCta = c.finalCta as PageContent["finalCta"] & { headingAsH2?: boolean; ctas?: PageContent["ctas"] };
-  const Heading = finalCta.headingAsH2 ? "h2" : "p";
-  const at = finalCta.accent ? finalCta.heading.indexOf(finalCta.accent) : -1;
-  return (
-    <section id="enquire" className="px-2 pb-3 sm:px-3">
-      <div className="rounded-[1.75rem] bg-red-600 py-20 text-white sm:rounded-[2rem] lg:py-24">
-        <div className="v2-wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <Heading className="v2-h2 max-w-[14ch]">
-              {at >= 0 ? (
-                <>
-                  {finalCta.heading.slice(0, at)}
-                  <span className="v2-script text-[1.3em] text-zinc-950">{finalCta.accent}</span>
-                  {finalCta.heading.slice(at + finalCta.accent.length)}
-                </>
-              ) : (
-                finalCta.heading
-              )}
-            </Heading>
-            <p className="v2-lead mt-7 max-w-[44ch] text-red-50">{finalCta.body}</p>
-            {finalCta.ctas && (
-              <div className="mt-9 flex flex-wrap gap-3">
-                <EnquireAction {...finalCta.ctas.enquire} tone="white" />
-                <WhatsAppAction {...finalCta.ctas.whatsapp} tone="outlineLight" />
-              </div>
-            )}
-          </div>
-          <div className="lg:col-span-7">
-            <EnquiryForm finalCta={finalCta} />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  const finalCta = c.finalCta as PageContent["finalCta"] & { headingAsH2?: boolean };
+  return <EnquiryCta heading={finalCta.heading} body={finalCta.body} headingAs={finalCta.headingAsH2 ? "h2" : "p"} />;
 }
 
 /** The page wrapper: breaks out of the site padding and loads the display face */

@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import Image from "next/image";
-import { ArrowRight, LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { pushGTMEvent } from "@/lib/gtm";
 import { openWhatsAppTab, sendToWhatsApp, submitChannel, waLine, type Channel } from "@/lib/whatsapp-handoff";
 import { useSpamGuard } from "@/lib/spam-guard";
 import { useFormState } from "./contact-form-context";
+import { streakInputClass, streakLabelClass, streakSubmitClass, streakWhatsAppClass } from "@/blocks/contact-us/streak-card";
 import {
   budgetOptions,
   getBudgetLabel,
@@ -183,7 +183,7 @@ export function DetailsForm({ className = "" }: { className?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { toast } = useToast();
   const { guardFields, guardPayload, resetGuard } = useSpamGuard();
-  const labelClass = "text-sm font-medium text-zinc-800";
+  const labelClass = streakLabelClass;
   const errorClass = "text-sm font-medium text-red-700";
 
   const validate = (fd: FormData) => {
@@ -271,7 +271,7 @@ export function DetailsForm({ className = "" }: { className?: string }) {
         <div key={f.name} className="flex flex-col gap-2">
           <label htmlFor={`enquiry-${f.name}`} className={labelClass}>
             {f.label}
-            <span className="text-red-500"> *</span>
+            <span className="text-red-600"> *</span>
           </label>
           <input
             id={`enquiry-${f.name}`}
@@ -281,7 +281,7 @@ export function DetailsForm({ className = "" }: { className?: string }) {
             autoComplete={f.autoComplete}
             aria-invalid={Boolean(errors[f.name])}
             aria-describedby={errors[f.name] ? `enquiry-${f.name}-error` : undefined}
-            className={inputClass}
+            className={streakInputClass}
           />
           {errors[f.name] && (
             <p id={`enquiry-${f.name}-error`} className={errorClass}>
@@ -293,7 +293,7 @@ export function DetailsForm({ className = "" }: { className?: string }) {
       <div className="flex flex-col gap-2 sm:col-span-2">
         <label htmlFor="enquiry-message" className={labelClass}>
           Tell us about your project
-          <span className="text-red-500"> *</span>
+          <span className="text-red-600"> *</span>
         </label>
         <textarea
           id="enquiry-message"
@@ -302,7 +302,7 @@ export function DetailsForm({ className = "" }: { className?: string }) {
           placeholder="What are you looking to achieve?"
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "enquiry-message-error" : undefined}
-          className={`${inputClass} resize-none`}
+          className={`${streakInputClass} resize-none`}
         />
         {errors.message && (
           <p id="enquiry-message-error" className={errorClass}>
@@ -310,31 +310,17 @@ export function DetailsForm({ className = "" }: { className?: string }) {
           </p>
         )}
       </div>
-      <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          name="channel"
-          value="email"
-          disabled={isSubmitting !== null}
-          className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-red-600 px-7 text-[0.9375rem] font-medium text-white transition-colors hover:bg-red-500 active:translate-y-px disabled:cursor-wait disabled:opacity-70"
-        >
-          {isSubmitting === "email" ? "Sending…" : "Send via email"}
-          {isSubmitting === "email" ? <LoaderCircle className="h-4 w-4 animate-spin" strokeWidth={2} /> : <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />}
-        </button>
-        <button
-          type="submit"
-          name="channel"
-          value="whatsapp"
-          disabled={isSubmitting !== null}
-          className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#25D366] px-7 text-[0.9375rem] font-medium text-white transition-colors hover:bg-[#1ebe5b] active:translate-y-px disabled:cursor-wait disabled:opacity-70"
-        >
-          {isSubmitting === "whatsapp" ? (
-            <LoaderCircle className="h-4 w-4 animate-spin" strokeWidth={2} />
-          ) : (
-            <Image src="/whatsapp.svg" alt="" width={18} height={18} className="brightness-0 invert" />
-          )}
-          {isSubmitting === "whatsapp" ? "Opening WhatsApp…" : "Send via WhatsApp"}
-        </button>
+      <button type="submit" name="channel" value="email" disabled={isSubmitting !== null} aria-busy={isSubmitting === "email"} className={streakSubmitClass}>
+        {isSubmitting === "email" ? "Sending…" : "Send via email"}
+        {isSubmitting === "email" ? <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" strokeWidth={2} /> : <Send aria-hidden="true" className="h-4 w-4" strokeWidth={2} />}
+      </button>
+      <div className="flex flex-col items-center gap-2 sm:col-span-2">
+        <p className="text-center text-sm text-zinc-500">
+          Prefer WhatsApp?{" "}
+          <button type="submit" name="channel" value="whatsapp" disabled={isSubmitting !== null} aria-busy={isSubmitting === "whatsapp"} className={streakWhatsAppClass}>
+            {isSubmitting === "whatsapp" ? "Opening WhatsApp…" : "Send via WhatsApp"}
+          </button>
+        </p>
         <p role="status" aria-live="polite" className={errorClass}>
           {errors.submit}
         </p>

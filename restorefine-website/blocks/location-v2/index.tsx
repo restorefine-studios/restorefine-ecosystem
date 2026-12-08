@@ -60,7 +60,7 @@ function Challenges({ challenges }: { challenges: NonNullable<LocationExtras["ch
 }
 
 /* The page's own area on the same globe as the homepage, zoomed to its boundary */
-function KnowAboutGlobe({ knowAbout }: { knowAbout: LocationExtras["knowAbout"] }) {
+export function KnowAboutGlobe({ knowAbout }: { knowAbout: LocationExtras["knowAbout"] }) {
   const d = GLOBE_AREAS[knowAbout.boundary] ?? LOCATION_AREAS[knowAbout.boundary] ?? "";
   const nums = d.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;

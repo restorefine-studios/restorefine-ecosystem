@@ -14,7 +14,10 @@ export type ShowcaseItem = {
   ctaLabel?: string;
   description: string;
   items: string[];
-  href: string;
+  /** Without one, the title is plain text and there is no button */
+  href?: string;
+  /** Sub-points shown in the slide as h4s with their text, in place of the chips */
+  details?: { title: string; body: string }[];
   image: { src: string; alt: string; /** CSS object-position, where the subject sits in the photo */ position?: string };
 };
 
@@ -89,21 +92,37 @@ export function ServicesShowcase({ items }: { items: ShowcaseItem[] }) {
                 inert={!on}
                 className={`[grid-area:1/1] self-end transition-[opacity,transform] duration-700 ease-out ${on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
               >
-                <h3 className={`font-[family-name:var(--v2-display)] text-[clamp(2.75rem,6vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white sm:mt-6`}>
-                  <Link href={s.href} tabIndex={on ? undefined : -1} className="no-underline">
-                    {s.title}
-                  </Link>
+                <h3 className={`font-[family-name:var(--v2-display)] font-semibold leading-[0.98] tracking-[-0.035em] text-white sm:mt-6 ${s.details?.length ? "text-[clamp(2.5rem,4.6vw,4.5rem)]" : "text-[clamp(2.75rem,6vw,5.5rem)]"}`}>
+                  {s.href ? (
+                    <Link href={s.href} tabIndex={on ? undefined : -1} className="no-underline">
+                      {s.title}
+                    </Link>
+                  ) : (
+                    s.title
+                  )}
                 </h3>
                 {s.tagline && <p className="mt-4 text-lg font-medium text-white/90">{s.tagline}</p>}
-                <p className="v2-body mt-4 line-clamp-2 max-w-[56ch] text-white/75 lg:mt-6 lg:line-clamp-none">{s.description}</p>
-                <ul className="mt-6 hidden flex-wrap gap-2 lg:flex">
-                  {s.items.map((item) => (
-                    <li key={item} className="rounded-full border border-white/20 px-3 py-1.5 text-sm text-white/85">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                {(s.ctaLabel ?? "Learn more") && (
+                {/* Full text when there's no page to read more on */}
+                <p className={`v2-body mt-4 max-w-[56ch] text-white/75 lg:mt-6 ${s.href && !s.details?.length ? "line-clamp-2 lg:line-clamp-none" : ""}`}>{s.description}</p>
+                {s.details?.length ? (
+                  <ul className="mt-7 grid gap-x-8 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-2">
+                    {s.details.map((d) => (
+                      <li key={d.title}>
+                        <h4 className="text-base font-medium text-white">{d.title}</h4>
+                        <p className="v2-small mt-1.5 text-white/65">{d.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="mt-6 hidden flex-wrap gap-2 lg:flex">
+                    {s.items.map((item) => (
+                      <li key={item} className="rounded-full border border-white/20 px-3 py-1.5 text-sm text-white/85">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {s.href && (s.ctaLabel ?? "Learn more") && (
                   <Link
                     href={s.href}
                     tabIndex={on ? undefined : -1}

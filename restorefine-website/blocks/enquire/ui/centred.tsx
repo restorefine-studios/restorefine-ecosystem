@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, Check } from "lucide-react";
 import { OptionCards } from "./option-card";
+import { StreakCard } from "@/blocks/contact-us/streak-card";
 import { CustomTimeline, DetailsForm, DoneMessage, SERVICE_PHOTOS, TOTAL_STEPS, useEnquiryFlow, useStepFocus } from "../flow";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -90,14 +91,20 @@ export function CentredUI() {
               </>
             )}
 
+            {/* Last step: the contact page's card, the question over red light beside the form */}
             {f.step === 5 && (
-              <>
-                <h2 ref={heading} tabIndex={-1} className={`mx-auto max-w-[18ch] ${headingClass}`}>
-                  Where should we reply?
-                </h2>
-                <p className="v2-lead mt-4 text-zinc-500">Last step. We&apos;ll be in touch within 24 hours.</p>
-                <DetailsForm className="mx-auto mt-12 max-w-3xl rounded-[1.5rem] bg-zinc-100 p-6 sm:p-10" />
-              </>
+              <StreakCard
+                panel={
+                  <>
+                    <h2 ref={heading} tabIndex={-1} className="v2-h2 max-w-[12ch] outline-none">
+                      Where should we reply?
+                    </h2>
+                    <p className="v2-body mt-6 max-w-[40ch] text-zinc-300">Last step. We&apos;ll be in touch within 24 hours.</p>
+                  </>
+                }
+              >
+                <DetailsForm className="mt-8 border-t border-zinc-200 pt-8" />
+              </StreakCard>
             )}
 
             {f.done && <DoneMessage centred />}

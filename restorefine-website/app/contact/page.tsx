@@ -1,4 +1,5 @@
 import { ContactSection } from "@/blocks/contact-us";
+import { V2Shell } from "@/blocks/home-v2";
 import { Footer } from "@/components/footer";
 import React from "react";
 import type { Metadata } from "next";
@@ -19,7 +20,9 @@ export const metadata: Metadata = {
 function Contact() {
   return (
     <main>
-      <ContactSection />
+      <V2Shell>
+        <ContactSection />
+      </V2Shell>
       <Footer />
     </main>
   );

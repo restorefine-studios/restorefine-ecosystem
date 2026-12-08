@@ -6,7 +6,7 @@ export type GTMEventMap = {
   contact_form_submitted: Record<string, never>;
   whatsapp_click: { location: "header" | "footer" | "page" };
   phone_click: { location: "header" | "footer" | "contact" | "page" };
-  email_click: { location: "header" | "footer" | "contact" };
+  email_click: { location: "header" | "footer" | "contact" | "page" };
   directions_click: Record<string, never>;
   social_click: { network: "instagram" | "linkedin" };
   portfolio_item_click: { item: string };
