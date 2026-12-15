@@ -19,21 +19,18 @@ const nextConfig = {
     ];
   },
   images: {
-    // Visitors get the smallest format their browser supports
-    formats: ["image/avif", "image/webp"],
-    dangerouslyAllowSVG: true,
-    remotePatterns: [
+    // Images are converted ahead of time (scripts/convert-images.mjs), never on the server.
+    // A custom loader also switches off Next's own converter at /_next/image.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+  },
+  async headers() {
+    return [
       {
-        protocol: "https",
-        hostname: "logo.clearbit.com",
-        pathname: "/**",
+        source: "/img/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
       },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/**",
-      },
-    ],
+    ];
   },
 };
 
