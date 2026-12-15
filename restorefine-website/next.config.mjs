@@ -10,6 +10,8 @@ const nextConfig = {
       { source: "/services/restoweb", destination: "/services/performance", permanent: true },
       { source: "/services/restosocial", destination: "/services/content", permanent: true },
       { source: "/services/restoprint", destination: "/services/brand", permanent: true },
+      { source: "/services/restomedia", destination: "/services/content", permanent: true },
+      { source: "/services/restomerch", destination: "/services/brand", permanent: true },
       { source: "/services/branding", destination: "/services/brand", permanent: true },
       { source: "/services/menu-print", destination: "/services/brand", permanent: true },
       { source: "/services/social-media-management", destination: "/services/content", permanent: true },
