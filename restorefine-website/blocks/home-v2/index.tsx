@@ -39,7 +39,8 @@ const LOGOS = [
   { src: "/clients/our-hq-logo-cropped.svg", alt: "Our HQ", tile: true },
   { src: "/clients/premier-purple.svg", alt: "Premier" },
   { src: "/clients/leopardo-logo.svg", alt: "Leopardo Pizza", bg: "#f38e72" },
-  { src: "/za-cleaning.svg", alt: "Za Cleaning", tile: true },
+  { src: "/clients/babs-logo.svg", alt: "Babs", bg: "#1a8bb7" },
+  { src: "/clients/bread-meats-bread-logo.svg", alt: "Bread Meats Bread" },
 ] as { src: string; alt: string; tile?: boolean; bg?: string }[];
 
 /* Generated with Higgsfield in the hero's dark studio style, keyed by service id */
@@ -225,7 +226,7 @@ export function Logos() {
     <section aria-label="Clients" className="border-b border-zinc-200">
       <div className="v2-wrap flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:gap-12">
         <p className="v2-small shrink-0 font-medium text-zinc-950 lg:max-w-[14rem]">Brands we have built and grown</p>
-        <ul className="grid flex-1 grid-cols-4 place-items-center gap-x-6 gap-y-6 sm:grid-cols-7">
+        <ul className="grid flex-1 grid-cols-4 items-start justify-items-center gap-x-6 gap-y-6 xl:grid-cols-8">
           {LOGOS.map((l) => (
             <li key={l.src} className="flex flex-col items-center gap-2">
               <div style={l.bg ? { backgroundColor: l.bg } : undefined} className={`relative h-14 w-14 overflow-hidden rounded-xl ${l.tile ? "bg-white ring-1 ring-inset ring-zinc-200" : ""}`}>
@@ -233,7 +234,7 @@ export function Logos() {
                   <Image src={l.src} alt={`${l.alt} logo`} fill sizes="56px" className="object-contain" />
                 </span>
               </div>
-              <span className="whitespace-nowrap text-center text-xs font-medium text-zinc-600">{l.alt}</span>
+              <span className="text-center text-xs font-medium text-zinc-600 sm:whitespace-nowrap">{l.alt}</span>
             </li>
           ))}
         </ul>
