@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/portfolio-image";
 import { Palette, FileText, Layers } from "lucide-react";
 import { TableOfContents } from "@/blocks/blog/toc";
 import { ExpandingCta } from "./expanding-cta";
