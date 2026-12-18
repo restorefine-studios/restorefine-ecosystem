@@ -42,22 +42,32 @@ import { ServicesShowcase, type ShowcaseItem } from "@/blocks/home-v2/services-s
 import { KnowAboutGlobe } from "@/blocks/location-v2";
 import { Footer } from "@/components/footer";
 import { homeContent, type PageContent } from "@/lib/homepageData";
+import { aberdeenExtras } from "@/lib/locations/aberdeen";
 import { birminghamExtras } from "@/lib/locations/birmingham";
+import { cambridgeExtras } from "@/lib/locations/cambridge";
+import { dundeeExtras } from "@/lib/locations/dundee";
 import { londonExtras, type LocationExtras } from "@/lib/locations/london";
 import { manchesterExtras } from "@/lib/locations/manchester";
 import { newcastleExtras } from "@/lib/locations/newcastle";
+import { oxfordExtras } from "@/lib/locations/oxford";
+import { scotlandExtras } from "@/lib/locations/scotland";
 import { SEO_LOCATIONS, type Cta, type Section, type SeoCity, type SeoLocation } from "@/lib/seo-locations";
 import { SearchPreview } from "./search-preview";
 import { EnquiryCta } from "@/blocks/enquiry-cta";
 
 const BASE_URL = "https://www.restorefine.co.uk";
 
-/* Map pins for the cities that have a "Know About" section, from their growth pages */
+/* Map pins for the places that have a "Know About" or "Search Landscape" section, from their growth pages */
 const MAP_PLACES: Partial<Record<SeoCity, LocationExtras["knowAbout"]>> = {
+  aberdeen: aberdeenExtras.knowAbout,
   birmingham: birminghamExtras.knowAbout,
+  cambridge: cambridgeExtras.knowAbout,
+  dundee: dundeeExtras.knowAbout,
   london: londonExtras.knowAbout,
   manchester: manchesterExtras.knowAbout,
   newcastle: newcastleExtras.knowAbout,
+  oxford: oxfordExtras.knowAbout,
+  scotland: scotlandExtras.knowAbout,
 };
 
 /* An icon per SEO service, picked from its name */
@@ -437,9 +447,39 @@ function Stages({ s }: { s: Section }) {
 
 /* ---------- Know about: the city on the homepage globe ---------- */
 
+/** Items under the map (Scotland's kinds of market), each an h3; its points are place names */
+function KnowItems({ items }: { items: Section["items"] }) {
+  return (
+    <ul className="v2-wrap grid gap-x-8 gap-y-12 pb-24 sm:grid-cols-2 lg:pb-32">
+      {items.map((item, i) => (
+        <li key={item.title} className={`v2-dash pt-6 text-zinc-300 ${i === items.length - 1 && items.length % 2 ? "sm:col-span-2" : ""}`}>
+          <h3 className="v2-h3 text-zinc-950">{item.title}</h3>
+          <Paras text={item.body} className="v2-small mt-3 max-w-[62ch] text-zinc-600" />
+          {item.points.length > 0 && (
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {item.points.map((p) => (
+                <li key={p.title} className="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-3.5 py-2 text-sm text-zinc-700">
+                  <MapPin aria-hidden="true" className="h-4 w-4 text-red-600" strokeWidth={1.75} />
+                  {p.title}
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function KnowAbout({ s, city }: { s: Section; city: SeoCity }) {
   const map = MAP_PLACES[city];
-  if (map) return <KnowAboutGlobe knowAbout={{ ...map, heading: s.heading, body: s.body.join(" ") }} />;
+  if (map)
+    return (
+      <>
+        <KnowAboutGlobe knowAbout={{ ...map, heading: s.heading, body: s.body.join(" ") }} />
+        {s.items.length > 0 && <KnowItems items={s.items} />}
+      </>
+    );
   return (
     <section id={s.id} className="v2-wrap scroll-mt-24 py-24 lg:py-32">
       <h2 className="v2-h2 max-w-[20ch] text-zinc-950">
@@ -558,7 +598,7 @@ function pageSchema(loc: SeoLocation) {
         description: loc.description,
         url: loc.canonical,
         provider: { "@type": "Organization", name: "RestoRefine", url: BASE_URL },
-        areaServed: { "@type": "City", name: loc.city },
+        areaServed: { "@type": loc.slug === "scotland" ? "Country" : "City", name: loc.city },
         ...(services && {
           hasOfferCatalog: {
             "@type": "OfferCatalog",
