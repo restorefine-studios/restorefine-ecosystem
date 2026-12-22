@@ -10,7 +10,7 @@ export const liverpoolSeo: SeoLocation = {
   canonical: "https://www.restorefine.co.uk/seo-liverpool",
   title: "SEO Services Liverpool | RestoRefine",
   description:
-    "Attract relevant customers with Glasgow SEO from RestoRefine, a local agency improving search visibility and creating more opportunities for enquiries.",
+    "Attract relevant customers in Liverpool with SEO services from RestoRefine, improving your search visibility and turning more searches into enquiries.",
   h1: "SEO Services for Liverpool Businesses",
   intro: [
     "RestoRefine is a UK creative growth agency providing SEO services to businesses in Liverpool, helping them improve organic visibility, attract relevant visitors and turn more of the right searches into qualified enquiries. Every strategy starts with understanding your business, audience and commercial objectives.",
