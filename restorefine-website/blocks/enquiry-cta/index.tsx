@@ -92,7 +92,7 @@ export function EnquiryCta({
             />
             {/* Spam guard: a hidden honeypot, plus Cloudflare's check, which only shows when it needs a click */}
             <div className="contents">{guardFields}</div>
-            <div className="flex flex-col gap-4 pt-2 sm:col-span-2 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-4 pt-2 sm:col-span-2 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 type="submit"
                 name="channel"

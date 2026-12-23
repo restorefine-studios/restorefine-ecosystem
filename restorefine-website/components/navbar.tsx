@@ -6,7 +6,7 @@ import {
   Palette, Printer, Package, Layers, Shirt,
   Video, Share2, Rocket, LayoutList, Camera,
   Globe, Search, TrendingUp, Target, BarChart3,
-  ArrowUpRight, ArrowRight,
+  ArrowUpRight, ArrowRight, MapPin,
 } from "lucide-react";
 import { MobileMenu } from "./mobile-menu";
 import navlogo from "@/public/restorefine-logoblack.svg";
@@ -20,6 +20,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { ALL_AREAS, navLocations } from "@/lib/nav-locations";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 
@@ -207,6 +208,49 @@ function ServicesMegaMenu() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Locations menu: the main location pages by service, then the page   */
+/* that lists every one                                                */
+/* ------------------------------------------------------------------ */
+function LocationsMenu() {
+  return (
+    <div className={cn(interTight.variable, "w-[560px] overflow-hidden rounded-[28px] border border-black/[0.06] bg-white p-4 font-[family-name:var(--font-display)] tracking-[-0.01em] shadow-[0_30px_70px_-20px_rgba(0,0,0,0.22)]")}>
+      <div className="grid grid-cols-2 gap-4">
+        {navLocations.map((group) => (
+          <div key={group.title}>
+            <p className="px-3 pb-2 pt-1 text-[13px] font-medium text-zinc-400 no-underline">{group.title}</p>
+            {group.links.map((l) => (
+              <NavigationMenuLink asChild key={l.href}>
+                <Link
+                  href={l.href}
+                  aria-label={l.name}
+                  className="group flex items-center gap-3 rounded-2xl px-3 py-3 no-underline transition-colors duration-200 hover:bg-zinc-50"
+                >
+                  <MapPin className="size-4 shrink-0 text-zinc-300 transition-colors duration-200 group-hover:text-red-600" strokeWidth={1.75} />
+                  <span className="flex-1 text-[15px] font-medium leading-tight text-zinc-700 no-underline transition-colors duration-200 group-hover:text-zinc-950">
+                    {l.place}
+                  </span>
+                  <ArrowRight className="size-3.5 shrink-0 -translate-x-1 text-red-600 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                </Link>
+              </NavigationMenuLink>
+            ))}
+          </div>
+        ))}
+      </div>
+      <NavigationMenuLink asChild>
+        <Link href={ALL_AREAS.href} className="group relative mt-4 flex items-center justify-between overflow-hidden rounded-2xl bg-zinc-950 px-5 py-4 no-underline">
+          <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-red-600/25 blur-[50px]" />
+          <span className="relative">
+            <span className="block text-base font-medium tracking-[-0.02em] text-white no-underline">{ALL_AREAS.name}</span>
+            <span className="mt-1 block text-[13px] text-zinc-400 no-underline">Find your city across Scotland and England.</span>
+          </span>
+          <ArrowUpRight className="relative size-4 text-red-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+      </NavigationMenuLink>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Shared nav content, reused by the standalone header (every page     */
 /* except home) and embedded directly in the homepage hero's notch.    */
 /* ------------------------------------------------------------------ */
@@ -236,6 +280,13 @@ export function NavBarContent({ height = "h-20" }: { height?: string }) {
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ServicesMegaMenu />
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuTrigger className={navItemClass}>Locations</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <LocationsMenu />
               </NavigationMenuContent>
             </NavigationMenuItem>
 

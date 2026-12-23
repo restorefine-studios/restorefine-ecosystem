@@ -2,18 +2,20 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, ChevronDown, ArrowUpRight, ArrowRight } from "lucide-react";
+import { Menu, ChevronDown, ArrowUpRight, ArrowRight, MapPin } from "lucide-react";
 import { pillars } from "./navbar";
 import Image from "next/image";
 import navlogo from "@/public/restorefine-logoblack.svg";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { pushGTMEvent } from "@/lib/gtm";
+import { ALL_AREAS, navLocations } from "@/lib/nav-locations";
 
 const WHATSAPP_HREF = `https://wa.me/441414835850?text=${encodeURIComponent("Hi RestoRefine, I'd like to find out more about your services.")}`;
 
 export function MobileMenu() {
   const [open, setOpen] = React.useState(false);
   const [servicesOpen, setServicesOpen] = React.useState(false);
+  const [locationsOpen, setLocationsOpen] = React.useState(false);
 
   const close = () => setOpen(false);
 
@@ -100,6 +102,39 @@ export function MobileMenu() {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+          </div>
+
+          {/* Locations accordion */}
+          <div className="border-b border-zinc-100">
+            <button
+              onClick={() => setLocationsOpen((v) => !v)}
+              aria-expanded={locationsOpen}
+              className="flex w-full items-center justify-between py-5 text-lg text-zinc-900"
+            >
+              Locations
+              <ChevronDown className={`h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-200 ${locationsOpen ? "rotate-180" : ""}`} />
+            </button>
+            {locationsOpen && (
+              <div className="flex flex-col gap-5 pb-5">
+                {navLocations.map((group) => (
+                  <div key={group.title}>
+                    <p className="mb-2 px-1 text-xs font-black uppercase tracking-[0.15em] text-zinc-900">{group.title}</p>
+                    <div className="flex flex-col gap-1 pl-5">
+                      {group.links.map((l) => (
+                        <Link key={l.href} href={l.href} onClick={close} aria-label={l.name} className="flex items-center gap-2 py-1.5 text-zinc-500 transition-colors hover:text-zinc-900">
+                          <MapPin className="h-3.5 w-3.5 flex-shrink-0 text-red-600" />
+                          <span className="text-sm">{l.place}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <Link href={ALL_AREAS.href} onClick={close} className="flex items-center justify-between px-1 text-sm font-semibold text-red-600">
+                  {ALL_AREAS.name}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             )}
           </div>

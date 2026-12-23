@@ -5,42 +5,33 @@ import Link from "next/link";
 import { Instagram, Linkedin, MapPin, Mail, Phone } from "lucide-react";
 import { useCookieConsent } from "./cookie-consent-provider";
 import { pushGTMEvent } from "@/lib/gtm";
+import { ALL_AREAS, navLocations } from "@/lib/nav-locations";
 import { GoogleG, GoogleStars, googleReviewsLinkProps } from "@/components/google-reviews";
 
+/** Each goes to the page that covers it today. Add CRM, Marketing Automation and the rest once their pages are live. */
 const services = [
-  { name: "Social Media Reels", href: "/services" },
-  { name: "Brand Identity & Logo", href: "/services" },
-  { name: "Website Design", href: "/services" },
-  { name: "Menu & Print Design", href: "/services" },
-  { name: "NFC Smart Cards", href: "/services" },
-  { name: "Photography & Videography", href: "/services" },
+  { name: "Branding", href: "/services/brand" },
+  { name: "Design", href: "/services/brand" },
+  { name: "Content", href: "/services/content" },
+  { name: "Social Media Marketing", href: "/services/content" },
+  { name: "Launch Campaigns", href: "/services/launch-campaigns" },
+  { name: "Web Development and Design", href: "/services/performance" },
+  { name: "SEO", href: "/services/performance" },
+  { name: "Paid Ads", href: "/services/performance" },
 ];
 
-const quickLinks = [
+/** Plain text until the industry pages are live */
+const industries = ["Hospitality & Restaurants", "Sport & Leisure", "Lifestyle Brands", "Professional Services"];
+
+const locations = [...navLocations.flatMap((g) => g.links), ALL_AREAS];
+
+const company = [
   { name: "Our Work", href: "/portfolio" },
+  { name: "Resources", href: "/resources" },
   { name: "Client Reviews", href: "/#reviews" },
-  { name: "Enquire Now", href: "/enquire-now" },
-  { name: "Careers", href: "/contact" },
-  { name: "Help Center", href: "/contact" },
+  { name: "Talent Network", href: "https://talent.restorefine.co.uk" },
   { name: "Contact", href: "/contact" },
-];
-
-const sectors = ["Hospitality & Restaurants", "Sport & Leisure", "Lifestyle Brands", "Professional Services"];
-
-/** Location landing pages, linked from every page for internal linking. Add new ones here. */
-const locations = [
-  { name: "Growth Marketing Agency London", href: "/growth-marketing-agency-london" },
-  { name: "Growth Marketing Agency Manchester", href: "/growth-marketing-agency-manchester" },
-  { name: "Growth Marketing Agency Scotland", href: "/growth-marketing-agency-scotland" },
-  { name: "Growth Marketing Agency Glasgow", href: "/growth-marketing-agency-glasgow" },
-  { name: "Growth Marketing Agency Edinburgh", href: "/growth-marketing-agency-edinburgh" },
-  { name: "Growth Marketing Agency Newcastle", href: "/growth-marketing-agency-newcastle" },
-  { name: "Growth Marketing Agency Liverpool", href: "/growth-marketing-agency-liverpool" },
-  { name: "Growth Marketing Agency Birmingham", href: "/growth-marketing-agency-birmingham" },
-  { name: "Growth Marketing Agency Cambridge", href: "/growth-marketing-agency-cambridge" },
-  { name: "Growth Marketing Agency Oxford", href: "/growth-marketing-agency-oxford" },
-  { name: "Growth Marketing Agency Aberdeen", href: "/growth-marketing-agency-aberdeen" },
-  { name: "Growth Marketing Agency Dundee", href: "/growth-marketing-agency-dundee" },
+  { name: "Enquire Now", href: "/enquire-now" },
 ];
 
 const legal = [
@@ -111,62 +102,11 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Col 2 — Contact */}
-          <div>
-            <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Contact</h3>
-            <div className="flex flex-col gap-3">
-              <div>
-                <p className="text-zinc-200 text-[13px] font-medium">Glasgow Studio</p>
-                <p className="mt-1 text-zinc-500 text-xs leading-relaxed">
-                  (Unit 54) 24 Fairley Street
-                  <br />
-                  Glasgow
-                  <br />
-                  G51 2SN, Scotland
-                </p>
-                <Link href="/contact" className="inline-block mt-2 text-[11px] text-red-500 hover:text-red-400 transition-colors">
-                  Get Directions →
-                </Link>
-              </div>
-              <Link
-                href="mailto:hello@restorefine.com"
-                onClick={() => pushGTMEvent("email_click", { location: "footer" })}
-                className="text-zinc-400 hover:text-white text-xs transition-colors"
-              >
-                hello@restorefine.com
-              </Link>
-              <a
-                href="tel:+441414835850"
-                onClick={() => pushGTMEvent("phone_click", { location: "footer" })}
-                className="text-zinc-400 hover:text-white text-xs transition-colors"
-              >
-                +44 141 483 5850
-              </a>
-              <Link href="/enquire-now" className="text-zinc-400 hover:text-white text-xs transition-colors">
-                Submit an Enquiry →
-              </Link>
-            </div>
-          </div>
-
-          {/* Col 3 — Services */}
+          {/* Col 2 — Services */}
           <div>
             <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Services</h3>
             <ul className="flex flex-col gap-2.5">
-              {services.map((s) => (
-                <li key={s.name}>
-                  <Link href={s.href} className="text-zinc-400 hover:text-white text-sm transition-colors">
-                    {s.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4 — Quick Links */}
-          <div>
-            <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Quick Links</h3>
-            <ul className="flex flex-col gap-2.5">
-              {quickLinks.map((l) => (
+              {services.map((l) => (
                 <li key={l.name}>
                   <Link href={l.href} className="text-zinc-400 hover:text-white text-sm transition-colors">
                     {l.name}
@@ -176,32 +116,45 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 5 — Specialisms */}
+          {/* Col 3 — Industries */}
           <div>
-            <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Specialisms</h3>
+            <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Industries</h3>
             <ul className="flex flex-col gap-2.5">
-              {sectors.map((s) => (
-                <li key={s} className="flex items-center gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" />
-                  <span className="text-zinc-400 text-sm">{s}</span>
+              {industries.map((s) => (
+                <li key={s} className="text-zinc-400 text-sm leading-6">
+                  {s}
                 </li>
               ))}
             </ul>
           </div>
-        </div>
 
-        {/* Locations — own full-width row, filled column by column so the list stays short */}
-        <div className="mt-12 border-t border-white/[0.06] pt-10">
-          <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Locations</h3>
-          <ul className="columns-1 sm:columns-2 lg:columns-4 gap-8">
-            {locations.map((l) => (
-              <li key={l.href} className="break-inside-avoid pb-2.5">
-                <Link href={l.href} className="text-zinc-400 hover:text-white text-sm transition-colors">
-                  {l.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* Col 4 — Locations */}
+          <div>
+            <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Locations</h3>
+            <ul className="flex flex-col gap-2.5">
+              {locations.map((l) => (
+                <li key={l.name}>
+                  <Link href={l.href} className="text-zinc-400 hover:text-white text-sm transition-colors">
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 5 — Company */}
+          <div>
+            <h3 className="text-white text-sm font-black tracking-[0.18em] uppercase mb-5">Company</h3>
+            <ul className="flex flex-col gap-2.5">
+              {company.map((l) => (
+                <li key={l.name}>
+                  <Link href={l.href} className="text-zinc-400 hover:text-white text-sm transition-colors">
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
