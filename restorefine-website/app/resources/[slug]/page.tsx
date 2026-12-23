@@ -10,6 +10,7 @@ import { SupabasePost } from "@/blocks/blog/supabase-post"
 import { getSupaPost, getAllSupaSlugs } from "@/lib/supabase"
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { BLOCKS } from '@contentful/rich-text-types'
+import { ARTICLE_AUTHOR } from "@/lib/organization-schema"
 import type { Metadata } from "next"
 
 const BRAND_TITLE = "RestoRefine";
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         url: canonical,
         type: "article",
         publishedTime: supaPost.date,
-        authors: [supaPost.author],
+        authors: [ARTICLE_AUTHOR],
         images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
       },
       twitter: {

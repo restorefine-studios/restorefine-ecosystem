@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { jsonLd } from "@/lib/utils";
+import { ARTICLE_AUTHOR, articleAuthorSchema } from "@/lib/organization-schema";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ArrowRight, Search, Share2, Target, Palette, TrendingUp, Wrench, Clock } from "lucide-react";
 
 const benefitIcons = [Search, Share2, Target, Palette, TrendingUp, Wrench, Clock];
@@ -29,7 +31,7 @@ export function StructuredBlogPost({ post }: { post: BlogPost }) {
     image: [ogImage],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
-    author: { "@type": "Organization", name: post.author, url: BASE },
+    author: articleAuthorSchema,
     publisher: {
       "@type": "Organization",
       name: "RestoRefine",
@@ -56,6 +58,7 @@ export function StructuredBlogPost({ post }: { post: BlogPost }) {
       {/* Page header */}
       <section className="pt-32 pb-14">
         <p className="text-[10px] tracking-[0.3em] uppercase text-zinc-400 font-medium mb-5">{post.category}</p>
+        <Breadcrumbs items={[{ name: "Resources", path: "/resources" }, { name: post.title, path: `/resources/${post.slug}` }]} className="mb-8" />
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-zinc-950 leading-[0.92] mb-8 max-w-4xl" style={{ fontFamily: "var(--font-holiday), serif" }}>
           {(() => {
             if (post.titleHighlight) {
@@ -84,7 +87,7 @@ export function StructuredBlogPost({ post }: { post: BlogPost }) {
         <p className="text-zinc-500 text-base leading-relaxed max-w-2xl mb-8">{post.excerpt}</p>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-zinc-100 pt-6">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="text-sm text-zinc-400 font-medium">{post.author}</span>
+            <span className="text-sm text-zinc-400 font-medium">{ARTICLE_AUTHOR}</span>
             <span className="w-1 h-1 rounded-full bg-zinc-300" />
             <span className="text-sm text-zinc-400">{formattedDate}</span>
             <span className="w-1 h-1 rounded-full bg-zinc-300" />
@@ -94,7 +97,7 @@ export function StructuredBlogPost({ post }: { post: BlogPost }) {
               </span>
             ))}
           </div>
-          <ShareBar title={post.title} />
+          <ShareBar title={post.title} url={url} />
         </div>
       </section>
 

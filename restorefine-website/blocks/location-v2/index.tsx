@@ -101,7 +101,7 @@ export async function LocationPageV2({ content, extras }: Props) {
 
   return (
     <V2Shell>
-      <Hero c={c} place={extras.area.name} />
+      <Hero c={c} place={extras.area.name} breadcrumb={{ name: c.hero.heading, path: new URL(c.meta.canonical).pathname }} />
       <Logos />
       <Services c={c} showcase />
       {extras.challenges && <Challenges challenges={extras.challenges} />}

@@ -160,7 +160,8 @@ export function CmsPortfolioContent({
     ...(project.updated_at || project.project_date
       ? { dateModified: project.updated_at || project.project_date }
       : {}),
-    ...(image ? { image } : {}),
+    // CMS uploads are stored as site paths; schema needs the full address
+    ...(image ? { image: new URL(image, BASE).href } : {}),
   };
 
   const visibleChartTiles = s.charts.items.filter(isChartTileVisible);

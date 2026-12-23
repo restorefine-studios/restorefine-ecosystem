@@ -6,6 +6,7 @@ import { brandPillarContent as c } from "@/lib/pillar-content/brand-pillar";
 function RBrand({ caseStudies = [] }: { caseStudies?: PortfolioItem[] }) {
   return (
     <PillarPageV2
+      breadcrumbs={[{ name: "Services", path: "/services" }, { name: "Branding", path: "/services/brand" }]}
       heroImage="/services/branding.webp"
       hero={c.hero}
       heroAccent="Impressions"

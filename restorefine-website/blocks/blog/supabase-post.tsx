@@ -4,6 +4,8 @@ import sanitizeHtml from "sanitize-html";
 import * as LucideIcons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { jsonLd } from "@/lib/utils";
+import { ARTICLE_AUTHOR, articleAuthorSchema } from "@/lib/organization-schema";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ShareBar } from "./share-bar";
 import { TableOfContents, type TocItem } from "./toc";
 import { ExpandingCta } from "@/blocks/portfolio/expanding-cta";
@@ -85,7 +87,7 @@ export function SupabasePost({ post }: { post: SupaBlogPost }) {
     image: [ogImage],
     datePublished: post.date,
     dateModified: post.created_at || post.date,
-    author: { "@type": "Organization", name: post.author, url: BASE },
+    author: articleAuthorSchema,
     publisher: {
       "@type": "Organization",
       name: "RestoRefine",
@@ -139,6 +141,7 @@ export function SupabasePost({ post }: { post: SupaBlogPost }) {
       <section className="pt-32 pb-14">
         {post.subtitle && <p className="text-[10px] tracking-[0.3em] uppercase text-zinc-400 font-medium mb-5">{post.subtitle}</p>}
 
+        <Breadcrumbs items={[{ name: "Resources", path: "/resources" }, { name: post.title, path: `/resources/${post.slug}` }]} className="mb-8" />
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-zinc-950 leading-[0.92] mb-8 max-w-4xl" style={{ fontFamily: "var(--font-oswald), sans-serif" }}>
           <TitleWithHighlight title={post.title} />
         </h1>
@@ -150,11 +153,11 @@ export function SupabasePost({ post }: { post: SupaBlogPost }) {
             <div className="w-8 h-8 rounded-full bg-zinc-950 flex items-center justify-center flex-shrink-0 overflow-hidden p-1.5">
               <img src="/restorefine-logowhite.svg" alt="RestoRefine" style={{ height: "100%", width: "auto" }} />
             </div>
-            <span className="text-sm text-zinc-400 font-medium">{post.author}</span>
+            <span className="text-sm text-zinc-400 font-medium">{ARTICLE_AUTHOR}</span>
             <span className="w-1 h-1 rounded-full bg-zinc-300" />
             <span className="text-sm text-zinc-400">{formattedDate}</span>
           </div>
-          <ShareBar title={post.title} />
+          <ShareBar title={post.title} url={url} />
         </div>
       </section>
 

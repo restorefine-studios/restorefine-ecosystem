@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EnquiryCta } from "@/blocks/enquiry-cta";
 import { V2Shell } from "@/blocks/home-v2";
 import { EnquireAction } from "@/blocks/home-v2/actions";
@@ -73,6 +74,7 @@ export default function LocationsPage() {
         <section className="px-2 pt-2 sm:px-3 sm:pt-3">
           <div className="relative isolate overflow-clip rounded-[1.75rem] bg-zinc-100 px-4 pb-4 pt-28 text-center sm:rounded-[2rem] sm:px-6 lg:px-0 lg:pb-10 lg:pt-40">
             <div className="relative z-10 lg:px-6">
+              <Breadcrumbs items={[{ name: "Areas we serve", path: "/locations" }]} className="mb-8 justify-center" />
               <h1 className="v2-display mx-auto max-w-[19ch] text-[clamp(2.5rem,5vw,4.75rem)] text-zinc-950">
                 Growth Marketing and SEO Services{" "}
                 <span className="text-zinc-400">Across the UK</span>

@@ -8,6 +8,8 @@ import { getPortfolioProject, getPortfolioProjects, getPortfolioSlugs } from "@/
 import { getTikTokViews } from "@/lib/tiktok-videos";
 import { CASE_STUDY_FILMS } from "@/lib/case-study-films";
 import { PortfolioStoryClient } from "./PortfolioStoryClient";
+import { BreadcrumbSchema } from "@/components/breadcrumbs";
+import { caseStudyCrumbs } from "@/lib/case-study-crumbs";
 import { V2Shell } from "@/blocks/home-v2";
 import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
@@ -145,6 +147,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     const idx = portfolioItems.indexOf(project);
     return (
       <>
+        <BreadcrumbSchema items={caseStudyCrumbs(project.clientName, project.id)} />
         <FilmJsonLd slug={slug} description={project.description ? `${project.description}`.slice(0, 300) : CASE_STUDY_FILMS[slug]?.label ?? ""} />
         <V2Shell>
           <PortfolioStoryClient
@@ -177,6 +180,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <BreadcrumbSchema items={caseStudyCrumbs(item.clientName, item.id)} />
       <FilmJsonLd slug={slug} description={cms.meta_description || cms.description?.slice(0, 300) || cms.client_name} />
       <V2Shell>
     <PortfolioStoryClient

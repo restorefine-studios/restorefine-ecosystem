@@ -16,6 +16,7 @@ import { CallAction, EnquireAction, WhatsAppAction } from "./actions";
 import { EnquiryCta } from "@/blocks/enquiry-cta";
 import { AreasV2 } from "./areas";
 import { FounderSpotlight, type Founder } from "./founders";
+import { Breadcrumbs, type Crumb } from "@/components/breadcrumbs";
 import { CountUp } from "./count-up";
 import { DualTone } from "./dual-tone";
 import { PhotoCard, PhotoRail, PhotoRailItem } from "./photo-card";
@@ -157,7 +158,8 @@ function HeroBadgeItem({ badge }: { badge: HeroBadge }) {
   );
 }
 
-export function Hero({ c = homeContent, place }: { c?: PageContent; place?: string } = {}) {
+/** `breadcrumb`: the page's own name and path, shown above the h1 (location pages) */
+export function Hero({ c = homeContent, place, breadcrumb }: { c?: PageContent; place?: string; breadcrumb?: Crumb } = {}) {
   const { hero, ctas } = c;
   const rest = hero.heading.replace(hero.accent, "").trim();
   const offer = c.services.core.map((s) => s.title);
@@ -177,7 +179,8 @@ export function Hero({ c = homeContent, place }: { c?: PageContent; place?: stri
 
         <div className="v2-wrap flex flex-1 flex-col pb-8 pt-24 sm:pt-16 lg:pb-10">
 
-          <h1 className="v2-display mt-[min(38svh,24rem)] max-w-[11ch] sm:mt-28">
+          {breadcrumb && <Breadcrumbs dark items={[breadcrumb]} className="mt-[min(30svh,18rem)] sm:mt-10" />}
+          <h1 className={`v2-display max-w-[11ch] ${breadcrumb ? "mt-12 sm:mt-20" : "mt-[min(38svh,24rem)] sm:mt-28"}`}>
             <span className="v2-script block pb-2 text-[1.25em] text-red-600">{hero.accent}</span>{" "}
             {place && rest.endsWith(` ${place}`) ? (
               <>

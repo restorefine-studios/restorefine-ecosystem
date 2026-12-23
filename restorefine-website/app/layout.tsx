@@ -1,3 +1,4 @@
+import { organizationSchema } from "@/lib/organization-schema";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
@@ -25,28 +26,6 @@ const holiday = localFont({
 });
 
 const BASE_URL = "https://www.restorefine.co.uk";
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "RestoRefine",
-  url: BASE_URL,
-  logo: `${BASE_URL}/restorefine-logoblack.svg`,
-  email: "hello@restorefine.com",
-  telephone: "+44 141 483 5850",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "(Unit 54) 24 Fairley Street",
-    addressLocality: "Glasgow",
-    addressRegion: "Scotland",
-    postalCode: "G51 2SN",
-    addressCountry: "GB",
-  },
-  sameAs: [
-    "https://www.instagram.com/restorefine/",
-    "https://uk.linkedin.com/company/restorefine",
-  ],
-};
 
 const websiteSchema = {
   "@context": "https://schema.org",

@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { pushGTMEvent } from "@/lib/gtm";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/homepageData";
+import { OPENING_HOURS_TEXT } from "@/lib/organization-schema";
 import { ContactSplit } from "./contact-split";
 
 const OFFICE_ADDRESS = "(Unit 54) 24 Fairley Street, Glasgow, G51 2SN, Scotland";
@@ -40,6 +41,10 @@ export function ContactSection() {
               <br />
               Glasgow, G51 2SN, Scotland
             </span>
+          </li>
+          <li className="flex items-start gap-3 text-[0.9375rem] text-zinc-200">
+            <Clock aria-hidden="true" className={detailIcon} strokeWidth={1.75} />
+            {OPENING_HOURS_TEXT}
           </li>
         </ul>
       </ContactSplit>

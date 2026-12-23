@@ -1,3 +1,4 @@
+import { Breadcrumbs, BreadcrumbSchema, type Crumb } from "@/components/breadcrumbs";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { BriefcaseBusiness, House } from "lucide-react";
@@ -32,6 +33,8 @@ export type PillarService = {
 export type PillarPost = { slug: string; title: string; thumbnail: string; date: string };
 
 export type PillarProps = {
+  /** Shown above the h1 and sent to Google as the page's breadcrumb */
+  breadcrumbs?: Crumb[];
   heroImage: string;
   hero: { eyebrow: string; line1: string; line2: string; subtext: string; ctaLabel: string };
   /** The one word of the hero title set in the script */
@@ -83,6 +86,7 @@ export function ServiceHero({
   subtext,
   ctaLabel,
   stats,
+  breadcrumbs,
 }: {
   image: string;
   /** Kept in the content files but no longer shown: labels above headlines read as filler */
@@ -91,6 +95,7 @@ export function ServiceHero({
   subtext: string;
   ctaLabel: string;
   stats?: { value: string; label: string }[];
+  breadcrumbs?: Crumb[];
 }) {
   return (
     <section className="sm:px-3 sm:pt-24">
@@ -100,7 +105,8 @@ export function ServiceHero({
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-zinc-950/85 to-transparent" />
 
         <div className="v2-wrap flex flex-1 flex-col pb-8 pt-28 sm:pt-16 lg:pb-10">
-          <h1 className="v2-display mt-auto max-w-[15ch] sm:mt-28">{title}</h1>
+          {breadcrumbs && <Breadcrumbs dark items={breadcrumbs} className="mt-auto sm:mt-16" />}
+          <h1 className={`v2-display max-w-[15ch] ${breadcrumbs ? "mt-6 sm:mt-8" : "mt-auto sm:mt-28"}`}>{title}</h1>
           <div className="mt-10 flex flex-col gap-8 sm:mt-auto sm:pt-14 lg:flex-row lg:items-end lg:justify-between">
             <p className="v2-lead max-w-[46ch] text-white/75">{subtext}</p>
             <EnquireAction label={ctaLabel} href="/enquire-now" />
@@ -322,8 +328,9 @@ function Closing() {
 export function PillarPageV2(props: PillarProps) {
   return (
     <main>
+      {props.breadcrumbs && <BreadcrumbSchema items={props.breadcrumbs} />}
       <V2Shell>
-        <ServiceHero image={props.heroImage} eyebrow={props.hero.eyebrow} title={<ScriptTitle text={`${props.hero.line1} ${props.hero.line2}`} accent={props.heroAccent} />} subtext={props.hero.subtext} ctaLabel={props.hero.ctaLabel} />
+        <ServiceHero image={props.heroImage} eyebrow={props.hero.eyebrow} title={<ScriptTitle text={`${props.hero.line1} ${props.hero.line2}`} accent={props.heroAccent} />} subtext={props.hero.subtext} ctaLabel={props.hero.ctaLabel} breadcrumbs={props.breadcrumbs} />
         <Overview overview={props.overview} />
         <Services heading={props.servicesHeading} tail={props.servicesTail} services={props.services} />
         <Process process={props.process} />

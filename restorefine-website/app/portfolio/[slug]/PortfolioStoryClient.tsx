@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { StaticImageData } from "next/image";
 import { motion } from "framer-motion";
 import type { PortfolioItem } from "@/lib/portfolio";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { caseStudyCrumbs } from "@/lib/case-study-crumbs";
 import { SaladClubContent } from "@/blocks/portfolio/saladclub-content";
 import { YewTreeInnContent } from "@/blocks/portfolio/yewtreeinn-content";
 import { QuiknestContent } from "@/blocks/portfolio/quiknest-content";
@@ -186,6 +188,7 @@ export function PortfolioStoryClient({
         className={`${frame} grid gap-10 pb-12 pt-10 md:pt-14 lg:grid-cols-12 lg:items-end lg:gap-8`}
       >
         <div className="lg:col-span-7">
+          <Breadcrumbs items={caseStudyCrumbs(project.clientName, project.id)} className="mb-8" />
           <motion.h1 variants={fadeInUp} className="v2-display text-zinc-950">
             {project.clientName}
           </motion.h1>

@@ -7,6 +7,7 @@ import { tiktokVideos } from "@/lib/tiktok-videos";
 function RContent({ caseStudies = [] }: { caseStudies?: PortfolioItem[] }) {
   return (
     <PillarPageV2
+      breadcrumbs={[{ name: "Services", path: "/services" }, { name: "Content", path: "/services/content" }]}
       heroImage="/services/content.webp"
       hero={c.hero}
       heroAccent="Content"
